@@ -12,7 +12,8 @@ and the computation of earliest arrival times.
 
 The framework also defines temporal aggregation, population
 coverage and candidate distributional accessibility indicators.
-Intervention optimisation will be formalised before implementation.
+The framework defines a constrained timetable intervention
+problem and a candidate multi-objective comparison procedure.
 
 ## Notation
 
@@ -970,24 +971,614 @@ or loss of coverage.
 Coverage changes and origin-level temporal outcomes must
 therefore remain available separately.
 
-## Remaining formalisation
+## Intervention decision variables
 
-The next stage will define:
+The initial intervention family concerns the departure times
+of existing scheduled bus trip instances.
 
-- Timetable intervention decision variables.
-- Candidate configuration constraints.
-- Resource proxies and their limitations.
-- Treatment of coverage within optimisation.
-- Efficiency and equity objective comparison.
-- Pareto dominance and candidate selection.
-- Sensitivity and robustness requirements.
+Let R_M be the subset of reference trip instances eligible
+for modification.
 
-The candidate objectives defined above are not yet a complete
-optimisation policy.
+For each eligible trip r, define a signed temporal displacement
+delta_r belonging to a finite set D_r:
 
-In particular, the priority assigned to coverage losses,
-bounded accessibility costs and territorial outcomes remains
-subject to explicit scientific review.
+$$
+\delta_r \in D_r,
+\qquad 0\in D_r.
+$$
+
+A zero displacement retains the reference timetable.
+
+The candidate displacement sets must be established through
+documented analytical and operational considerations.
+
+They are not assumed to be identical for all trips.
+
+A candidate intervention is represented by the vector
+
+$$
+x=(\delta_r)_{r\in R_M}.
+$$
+
+The reference configuration is
+
+$$
+x_0=(0,\ldots,0).
+$$
+
+For a stop occurrence l of a modified trip r, the arrival
+and departure times become
+
+$$
+a'_{rl}=a_{rl}+\delta_r,
+$$
+
+$$
+d'_{rl}=d_{rl}+\delta_r.
+$$
+
+The displacement is applied consistently to every timed
+occurrence of the same trip instance.
+
+Trip instances outside the eligible modification set remain
+unchanged.
+
+## Structural preservation
+
+The initial intervention family preserves the stop sequence,
+the number of stop occurrences, the trip identity and its
+internal scheduled running and dwell durations.
+
+For consecutive stop occurrences,
+
+$$
+a'_{r,l+1}-d'_{rl}
+=
+a_{r,l+1}-d_{rl}.
+$$
+
+For arrival and departure events at the same occurrence,
+
+$$
+d'_{rl}-a'_{rl}
+=
+d_{rl}-a_{rl}.
+$$
+
+A uniform temporal displacement therefore preserves the
+internal chronological differences of the trip.
+
+This property does not establish compatibility with other
+trips assigned to the same vehicle or driver.
+
+Applicable service dates, boarding restrictions and operating
+boundaries must be preserved or explicitly validated.
+
+Transfers, pedestrian connections to scheduled services and
+eligible destination arrivals must be recalculated for each
+modified network configuration.
+
+The intervention must not be evaluated by retaining connection
+opportunities from an unchanged reference timetable.
+
+## Candidate configuration space
+
+Before applying additional constraints, the finite candidate
+configuration space is
+
+$$
+\mathcal{X}_{raw}=
+\prod_{r\in R_M}D_r.
+$$
+
+Its cardinality is
+
+$$
+|\mathcal{X}_{raw}|=
+\prod_{r\in R_M}|D_r|.
+$$
+
+If n independently modifiable trips each have d candidate
+displacements, the raw count is d raised to the power n.
+
+Consequently, a modest number of eligible trips can produce
+a configuration space that is impractical to enumerate.
+
+The intervention family must therefore remain proportionate
+to the available data, computational resources and scientific
+purpose of the initial proof of concept.
+
+## Intervention extent constraints
+
+A candidate restriction limits the number of modified trips:
+
+$$
+\sum_{r\in R_M}
+\mathbf{1}_{\{\delta_r\neq0\}}
+\leq K.
+$$
+
+Here K is a non-negative integer specifying the maximum
+number of modified reference trip instances.
+
+The value of K must be documented and justified for the
+selected intervention experiment.
+
+If n trips share d displacement options, exactly one of
+which is zero, the number of configurations satisfying this
+restriction before additional constraints is
+
+$$
+N(n,d,K)=
+\sum_{j=0}^{\min(K,n)}
+\binom{n}{j}(d-1)^j.
+$$
+
+This restriction reduces the candidate space and limits the
+extent of the proposed intervention.
+
+It is not a monetary budget constraint.
+
+The total absolute temporal displacement may also be reported:
+
+$$
+L(x)=\sum_{r\in R_M}|\delta_r|.
+$$
+
+This quantity measures intervention magnitude in units of
+duration. It does not measure operating expenditure or
+passenger inconvenience.
+
+## Scheduled service-duration proxy
+
+Let b_r(x) and e_r(x) denote the scheduled starting and
+ending times of a reference trip instance under configuration x.
+
+Define the scheduled trip-duration total as
+
+$$
+V(x)=
+\sum_{r\in R}(e_r(x)-b_r(x)).
+$$
+
+For the uniform displacement intervention family,
+
+$$
+e_r(x)-b_r(x)=e_r(x_0)-b_r(x_0).
+$$
+
+Consequently,
+
+$$
+V(x)=V(x_0).
+$$
+
+This identity establishes conservation of the scheduled
+trip-duration proxy.
+
+The proxy excludes potentially relevant repositioning time,
+layovers between separate trips, vehicle preparation,
+driver breaks and other resource requirements that may not
+be represented in the available timetable data.
+
+Equal values of V therefore do not establish equal operating
+costs, equal fleet requirements or financial neutrality.
+
+Observed economic costs and resource consumption must remain
+distinct from such analytical proxies.
+
+## Structural and operational feasibility
+
+Let X_S denote the set of candidate configurations satisfying
+the explicitly implemented structural and intervention
+extent constraints.
+
+These constraints may concern admissible time displacements,
+trip chronology, service-period boundaries and preservation
+of reference trip structure.
+
+Operational feasibility requires additional information.
+
+Where sufficiently reliable vehicle assignment information
+is available, a necessary condition for successive trips r
+and s assigned to the same vehicle is
+
+$$
+b_s(x)\geq e_r(x)+\rho_{rs},
+$$
+
+where rho_rs is the required non-negative time between
+the end of trip r and the start of trip s.
+
+This time may incorporate repositioning and required
+turnaround durations.
+
+Further conditions may concern driver duties, breaks,
+vehicle capacity and other operational restrictions.
+
+The necessary sequencing condition alone does not establish
+complete operational feasibility.
+
+Operational feasibility must remain explicitly unverified
+where the required evidence is unavailable.
+
+A candidate satisfying structural constraints must not
+automatically be described as operationally deployable.
+
+## Accessibility evaluation eligibility
+
+Let X_C be the subset of structurally admissible candidate
+configurations for which determined accessibility outcomes
+can be obtained throughout the fixed common evaluation support.
+
+The reference configuration must remain an available
+comparison option.
+
+If the reference configuration cannot be evaluated on a
+non-empty common population support, the optimisation
+experiment cannot proceed as specified.
+
+Candidate configurations introducing insufficient-data
+outcomes on the common support cannot participate in direct
+objective comparison until those outcomes have been resolved.
+
+The reasons for such exclusions must be recorded.
+
+Operational uncertainty and accessibility calculation
+uncertainty are distinct and must be reported separately.
+
+## Coverage objective
+
+On the fixed common evaluation support, define the
+unreachable population-weighted temporal share:
+
+$$
+u_C(x)=
+\frac{1}{P_C}
+\sum_{\substack{(i,k)\in U(x)\\i\in I_C}}
+p_iq_k.
+$$
+
+Because configurations in X_C contain no insufficient-data
+outcomes on positively weighted common-support observations,
+
+$$
+u_C(x)=1-r_C(x),
+$$
+
+where r_C(x) is the corresponding reachable share.
+
+Minimising u_C is equivalent to maximising confirmed
+coverage within the journey horizon on this fixed support.
+
+The use of a bounded accessibility cost does not remove
+the need for a separate coverage objective.
+
+A reachable observation with duration exactly H and an
+unreachable observation receive the same bounded cost but
+have different coverage outcomes.
+
+## Coverage transitions
+
+Aggregate coverage can remain unchanged while accessibility
+is redistributed between residential origins or departure
+times.
+
+To distinguish these effects, define the gross loss of
+previously reachable observations:
+
+$$
+L_R(x)=
+\frac{1}{P_C}
+\sum_{i\in I_C}
+\sum_{k=1}^{m}
+p_iq_k
+\mathbf{1}_{\{
+(i,k)\in R(x_0)\cap U(x)
+\}}.
+$$
+
+Define the corresponding gross gain:
+
+$$
+G_R(x)=
+\frac{1}{P_C}
+\sum_{i\in I_C}
+\sum_{k=1}^{m}
+p_iq_k
+\mathbf{1}_{\{
+(i,k)\in U(x_0)\cap R(x)
+\}}.
+$$
+
+The net change in reachable coverage on the common support is
+
+$$
+r_C(x)-r_C(x_0)=G_R(x)-L_R(x).
+$$
+
+An unchanged aggregate coverage rate therefore does not
+establish preservation of accessibility for every previously
+reachable observation.
+
+Gross gains, gross losses and their spatial and temporal
+distribution must remain identifiable.
+
+## Candidate multi-objective formulation
+
+The initial comparison considers three objectives to minimise:
+
+$$
+\mathbf{F}(x)=
+\left(
+u_C(x),
+F_{\mathrm{eff}}(x),
+F_{\mathrm{eq}}(x)
+\right).
+$$
+
+These objectives concern respectively the unreachable
+population-weighted temporal share, the population-weighted
+mean horizon-bounded accessibility cost and the largest
+origin-level temporal mean bounded cost.
+
+All three quantities must be evaluated using a consistent
+common support and analytical configuration.
+
+No equivalence between a unit of duration and a proportion
+of unreachable observations is assumed.
+
+The initial comparison does not impose a weighted scalar
+objective combining these quantities.
+
+A scalar objective would require an explicit justification
+of the units, scaling and preference structure introduced
+by its coefficients.
+
+## Pareto dominance
+
+For comparable candidate configurations x and y, configuration
+x dominates configuration y if
+
+$$
+F_j(x)\leq F_j(y)
+\quad\text{for every objective }j,
+$$
+
+and
+
+$$
+F_j(x)<F_j(y)
+\quad\text{for at least one objective }j.
+$$
+
+The non-dominated subset of X_C is
+
+$$
+\mathcal{P}=
+\{
+x\in X_C:
+\nexists y\in X_C
+\text{ such that }y\text{ dominates }x
+\}.
+$$
+
+Configurations with identical objective vectors do not
+strictly dominate one another.
+
+Their underlying transport modifications may nevertheless
+differ and must remain traceable.
+
+The Pareto set identifies alternatives for which no considered
+configuration improves one criterion without worsening at
+least one other criterion.
+
+This property is relative to the selected objectives,
+constraints, evaluation support and candidate space.
+
+It does not establish social desirability or operational
+feasibility.
+
+## Baseline comparison and optional protections
+
+The reference configuration must remain identifiable
+whether or not it belongs to the non-dominated set.
+
+A candidate configuration may improve aggregate accessibility
+while reducing accessibility for particular origins or
+departure times.
+
+Potential protective constraints include preserving
+aggregate baseline coverage,
+
+$$
+r_C(x)\geq r_C(x_0),
+$$
+
+or preventing the loss of previously reachable observations,
+
+$$
+L_R(x)=0.
+$$
+
+These constraints express distinct requirements.
+
+Preservation of aggregate coverage permits some losses
+to be compensated by gains elsewhere.
+
+Prohibiting gross coverage loss is more restrictive, but
+does not by itself prevent an increase in the travel duration
+of an observation that remains reachable.
+
+Such protections may be examined as explicitly defined
+alternative policy assumptions.
+
+They are not imposed as universal requirements of the
+mathematical accessibility model.
+
+No intervention should be described as preferable solely
+because it appears in the non-dominated set.
+
+The comparison must include baseline differences, gross
+coverage transitions, local deterioration and remaining
+operational uncertainty.
+
+## Candidate search strategy
+
+For a sufficiently small finite configuration space,
+exhaustive enumeration provides a candidate reference
+optimisation method.
+
+Each configuration is constructed, its applicable constraints
+are checked and its accessibility outcomes are recalculated.
+
+The resulting objective vectors are compared to identify
+non-dominated configurations.
+
+An exhaustive search can establish the non-dominated set
+within the explicitly defined finite candidate space,
+subject to correct constraint evaluation and objective
+calculation.
+
+It does not establish optimality over unrestricted timetable
+changes.
+
+If the candidate space cannot be fully explored, an
+alternative search strategy may be investigated.
+
+A partial search can establish non-dominance relative to
+the evaluated configurations but does not establish global
+non-dominance over the complete candidate space.
+
+Search completeness and any optimality guarantees must
+therefore remain explicit in the reported results.
+
+## Preliminary optimisation complexity
+
+Let N be the number of admissible candidate configurations
+under evaluation.
+
+Let Q be the number of required origin and departure-time
+routing evaluations for each configuration, and let T_route
+represent the cost of a single routing evaluation.
+
+Under a direct evaluation procedure with no reused routing
+computations, the routing component has an indicative cost
+
+$$
+O(NQ T_{\mathrm{route}}).
+$$
+
+Graph construction, source validation, candidate generation,
+constraint checks and indicator aggregation introduce
+additional computational costs.
+
+A direct pairwise dominance comparison over N objective
+vectors with d objective components requires at most
+
+$$
+O(dN^2)
+$$
+
+objective-component comparisons.
+
+These expressions describe candidate computational procedures,
+not measured performance.
+
+The implementation must be evaluated using synthetic reference
+cases and subsequently using representative data.
+
+Any caching, pruning or parallel evaluation strategy must
+preserve the defined scientific semantics.
+
+## Sensitivity and robustness requirements
+
+The comparison must examine the influence of selected
+analytical assumptions where feasible.
+
+Relevant parameters include:
+
+- Departure-time sampling and service periods.
+- Walking speeds and permitted walking distances.
+- Minimum transfer requirements.
+- Journey search horizons.
+- Accessibility thresholds.
+- Eligible timetable displacement sets.
+- The maximum number of modified trip instances.
+- Common-support construction.
+- Optional baseline protection constraints.
+
+Changes to the journey horizon may affect both the reachable
+classification and the numerical value assigned to
+unreachable observations.
+
+Changing several assumptions simultaneously may prevent
+the individual effect of each assumption from being identified.
+
+A controlled sensitivity analysis should therefore include
+documented comparisons in which relevant assumptions are
+varied individually, supplemented where justified by
+combined scenarios.
+
+Candidate rankings and Pareto membership may change under
+alternative analytical assumptions.
+
+Such changes must be reported rather than concealed by the
+selection of favourable parameter values.
+
+Robustness within explored assumptions is not evidence that
+the model represents actual passenger behaviour or every
+operational constraint.
+
+## Numerical and interpretation requirements
+
+The mathematical definitions use exact comparisons.
+
+The implementation must document its internal duration
+representation, numerical precision and aggregation rules.
+
+Near-equal floating-point objective values must not silently
+produce unstable classifications of dominance.
+
+Any numerical tolerance or rounding policy must be justified
+and consistently applied.
+
+Presentation rounding must not independently determine
+the optimisation result.
+
+Demographic group indicators require documented denominators
+and sufficient group-specific population information.
+
+Origins with missing group counts must remain identifiable
+and must not be treated as containing zero group members.
+
+The reported results must preserve distinctions between
+calculated travel durations, bounded analytical costs,
+resource proxies and empirical economic quantities.
+
+## Mathematical framework acceptance
+
+The framework defines the principal analytical quantities,
+their interpretation, the candidate intervention family
+and an initial multi-objective comparison procedure.
+
+Several numerical parameters and implementation decisions
+remain conditional on the forthcoming source investigation.
+
+In particular, the eligible study territory, spatial
+representation, timetable coverage, operational constraints,
+walking assumptions and intervention limits have not yet
+been established from validated empirical inputs.
+
+The framework provides a basis for functional requirements,
+software architecture and reference-case design.
+
+It does not establish empirical accessibility results,
+demonstrate operational feasibility or validate a transport
+policy recommendation.
+
+Its mathematical consistency must be followed by independent
+implementation verification and model validation.
 
 ## References
 
