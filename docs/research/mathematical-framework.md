@@ -10,8 +10,9 @@ The initial framework concerns the representation of walking
 and scheduled public transport, the admissibility of journeys
 and the computation of earliest arrival times.
 
-Accessibility aggregation and intervention optimisation will
-be formalised in subsequent sections before implementation.
+The framework also defines temporal aggregation, population
+coverage and candidate distributional accessibility indicators.
+Intervention optimisation will be formalised before implementation.
 
 ## Notation
 
@@ -474,20 +475,519 @@ accessibility analysis.
 No runtime or memory performance claim is established
 before measurements using representative inputs.
 
+## Departure-time sampling
+
+Scheduled accessibility depends on the requested departure
+time. A single routing query cannot characterise the
+opportunities available throughout a service period.
+
+Let the finite set of sampled departure times be
+
+$$
+\mathcal{T} = \{\tau_1,\ldots,\tau_m\},
+\qquad m \geq 1.
+$$
+
+Each departure time is assigned a non-negative weight:
+
+$$
+q_k \geq 0,
+\qquad
+\sum_{k=1}^{m}q_k = 1.
+$$
+
+Equal weights are an initial candidate for departure times
+sampled at regular intervals:
+
+$$
+q_k = \frac{1}{m}.
+$$
+
+Such weights describe the analytical sampling procedure.
+They do not represent an observed probability distribution
+of passenger departure times.
+
+The same departure times and weights must be used for all
+scenarios participating in a controlled comparison.
+
+The sampling interval must remain distinct from the temporal
+precision used to represent scheduled transport events.
+
+Sensitivity to the sampling interval and departure window
+must be examined where feasible.
+
+## Population and evaluation weights
+
+Let I denote the in-scope set of residential origins with
+strictly positive and validated population counts.
+
+Each origin i represents a population p_i.
+
+The total represented population is
+
+$$
+P = \sum_{i \in I}p_i,
+\qquad P > 0.
+$$
+
+For an origin and departure-time combination, define the
+analytical weight
+
+$$
+w_{ik} = p_i q_k.
+$$
+
+Consequently,
+
+$$
+\sum_{i \in I}\sum_{k=1}^{m}w_{ik} = P.
+$$
+
+These weights represent population distributed across the
+analytical departure-time samples.
+
+They do not represent observed passenger journeys, healthcare
+demand or the number of people travelling at a given time.
+
+Origins with unknown population counts cannot be assigned
+arbitrary population weights. Their exclusion and the resulting
+limitations must be documented separately.
+
+## Accessibility outcome states
+
+Each in-scope origin and departure-time combination must
+produce one of three mutually exclusive analytical outcomes:
+
+- Reachable within the defined horizon.
+- Unreachable within the defined horizon and usable model.
+- Insufficient information to determine accessibility reliably.
+
+Out-of-scope requests belong to a separate category and do not
+participate in the in-scope analytical denominator.
+
+The absence of an admissible path in a usable model may be
+represented mathematically by positive infinity.
+
+Insufficient information does not establish that the admissible
+path set is empty. Such a result must remain indeterminate.
+
+Let R(x), U(x) and M(x) denote the sets of reachable,
+unreachable and insufficient-data observations for transport
+configuration x.
+
+The sets form a partition of the in-scope evaluation observations.
+
+A reachable observation has a finite elapsed duration satisfying
+
+$$
+0 \leq t_{ik}(x) \leq H.
+$$
+
+Zero-duration results are mathematically admissible where an
+origin coincides with an eligible destination.
+
+The three outcome categories must remain identifiable during
+aggregation and scenario reporting.
+
+## Outcome shares
+
+The population-weighted temporal share of each outcome is
+defined relative to the same in-scope population denominator.
+
+The reachable share is
+
+$$
+r(x) =
+\frac{1}{P}
+\sum_{(i,k)\in R(x)}p_i q_k.
+$$
+
+The unreachable share is
+
+$$
+u(x) =
+\frac{1}{P}
+\sum_{(i,k)\in U(x)}p_i q_k.
+$$
+
+The insufficient-data share is
+
+$$
+m(x) =
+\frac{1}{P}
+\sum_{(i,k)\in M(x)}p_i q_k.
+$$
+
+By construction,
+
+$$
+r(x)+u(x)+m(x)=1.
+$$
+
+These quantities describe the joint spatial and temporal
+evaluation distribution.
+
+They must not be interpreted as proportions of distinct
+individuals who actually attempted a journey.
+
+## Threshold accessibility coverage
+
+A threshold-based indicator measures the proportion of the
+analytical population and departure-time distribution for which
+an eligible destination can be reached within a specified
+duration.
+
+Let theta denote a threshold satisfying
+
+$$
+0 \leq \theta \leq H.
+$$
+
+Define confirmed threshold coverage as
+
+$$
+C_\theta(x) =
+\frac{1}{P}
+\sum_{(i,k)\in R(x)}
+p_iq_k
+\mathbf{1}_{\{t_{ik}(x)\leq\theta\}}.
+$$
+
+The indicator function equals one when the threshold condition
+is satisfied and zero otherwise.
+
+Coverage is non-decreasing with respect to the threshold.
+
+At the journey horizon,
+
+$$
+C_H(x)=r(x).
+$$
+
+The threshold values must be established through documented
+analytical choices and sensitivity analysis.
+
+A threshold used in the proof of concept must not be described
+as an official accessibility standard without supporting evidence.
+
+## Coverage under insufficient information
+
+Confirmed threshold coverage excludes outcomes that cannot be
+determined reliably.
+
+The available information therefore supports the following bounds
+on completed-model threshold coverage:
+
+$$
+C_\theta^{\mathrm{lower}}(x)=C_\theta(x),
+$$
+
+$$
+C_\theta^{\mathrm{upper}}(x)=C_\theta(x)+m(x).
+$$
+
+The lower bound assumes that none of the indeterminate
+observations satisfies the threshold.
+
+The upper bound permits all indeterminate observations to
+satisfy it.
+
+These are conservative identification bounds, conditional on
+the validity of the determined outcomes and population weights.
+
+They are not statistical confidence intervals and do not quantify
+all remaining model uncertainties.
+
+The missing-information share must be reported explicitly rather
+than presented as confirmed transport inaccessibility.
+
+## Conditional mean access time
+
+The population-weighted mean access time among reachable
+observations can be calculated as
+
+$$
+\mu_R(x) =
+\frac{
+\sum_{(i,k)\in R(x)}p_iq_k t_{ik}(x)
+}{
+\sum_{(i,k)\in R(x)}p_iq_k
+}.
+$$
+
+This quantity is defined only when the denominator is strictly
+positive.
+
+The indicator describes the reachable subset of the analytical
+population and temporal distribution.
+
+A reduction in the conditional mean does not necessarily
+indicate an improvement in overall accessibility.
+
+For example, consider two equally populated residential origins
+with access times of 20 and 80 minutes.
+
+Their population-weighted mean is 50 minutes.
+
+If the second origin becomes unreachable, the conditional mean
+among reachable observations decreases to 20 minutes, although
+confirmed population coverage decreases from 100 percent to
+50 percent.
+
+The conditional mean must therefore be reported alongside
+coverage and outcome shares.
+
+It must not be used as the sole optimisation criterion.
+
+## Horizon-bounded accessibility cost
+
+Positive infinity is appropriate for expressing the absence
+of an admissible journey in an extended-real formulation.
+
+However, if multiple scenarios contain unreachable observations,
+both aggregate sums and worst-case objectives may become
+infinite and cease to discriminate between those scenarios.
+
+A candidate finite analytical cost is defined using the
+journey horizon H, with H strictly positive:
+
+$$
+z_{ik}(x)=
+\begin{cases}
+t_{ik}(x), & (i,k)\in R(x),\\
+H, & (i,k)\in U(x).
+\end{cases}
+$$
+
+The cost is undefined for insufficient-data observations.
+
+Assigning H to an unreachable observation is a modelling
+convention. It does not estimate an actual journey duration.
+
+A reachable journey lasting exactly H and an unreachable
+observation receive the same bounded cost.
+
+Consequently, coverage and bounded cost capture different
+properties and must not be treated as interchangeable.
+
+The horizon also affects the interpretation of unreachable
+outcomes. Its influence on the comparison of scenarios must
+be examined through sensitivity analysis.
+
+## Population-weighted temporal aggregation
+
+For an origin whose accessibility outcome is determined at
+every positively weighted sampled departure time, define
+
+$$
+\bar{z}_i(x)=
+\sum_{k:q_k>0}q_kz_{ik}(x).
+$$
+
+This quantity measures the temporal mean of the origin's
+horizon-bounded accessibility costs.
+
+It is not necessarily a mean realised travel duration,
+because it may include costs assigned to unreachable outcomes.
+
+Temporal coverage should also be retained at origin level:
+
+$$
+c_i(\theta,x)=
+\sum_{k=1}^{m}q_k
+\mathbf{1}_{\{(i,k)\in R(x),\ t_{ik}(x)\leq\theta\}}.
+$$
+
+The origin-level indicator describes the proportion of the
+weighted departure-time samples satisfying the given threshold.
+
+It permits the identification of origins for which accessibility
+is available only during restricted periods of the service day.
+
+## Common evaluation support
+
+Candidate scenarios must be compared over a fixed and documented
+evaluation support.
+
+Let I_C be a subset of I established before optimisation,
+containing origins for which all positively weighted baseline
+departure-time outcomes can be determined.
+
+The represented population of this common support is
+
+$$
+P_C = \sum_{i\in I_C}p_i.
+$$
+
+The candidate objective functions require P_C to be strictly
+positive.
+
+The selection of I_C must follow documented source quality and
+evaluation requirements. Origins must not be excluded because
+their baseline access times are long or because they are
+unreachable within the search horizon.
+
+A candidate scenario must produce determined outcomes throughout
+this fixed support. A scenario that introduces unresolved results
+on the support is not eligible for direct objective comparison
+until those results have been resolved.
+
+Inaccessible outcomes remain valid observations and must not
+cause an origin to be removed from the common support.
+
+The excluded population and its geographical distribution must
+remain identifiable.
+
+Coverage and missing-information indicators for the full in-scope
+population must also be reported so that conclusions are not
+silently generalised from the restricted evaluation support.
+
+## Candidate population-weighted efficiency objective
+
+The first candidate objective is to minimise the population-
+weighted mean horizon-bounded accessibility cost over the
+common evaluation support:
+
+$$
+F_{\mathrm{eff}}(x)=
+\frac{1}{P_C}
+\sum_{i\in I_C}p_i\bar{z}_i(x).
+$$
+
+Because P_C is fixed across the comparable scenarios, minimising
+this mean is equivalent to minimising the corresponding
+population-weighted sum.
+
+The mean retains the unit of duration used by the bounded cost.
+
+It must not be interpreted as an estimate of actual accumulated
+passenger travel time.
+
+An improvement in this indicator may coexist with a deterioration
+of accessibility for particular residential origins.
+
+## Candidate territorial equity objective
+
+The second candidate objective is to minimise the largest
+origin-level temporal mean accessibility cost:
+
+$$
+F_{\mathrm{eq}}(x)=
+\max_{i\in I_C}\bar{z}_i(x).
+$$
+
+The objective gives particular attention to the residential
+origin with the least favourable temporal mean outcome.
+
+It does not weight that maximum by the population of the origin.
+
+The criterion represents one possible interpretation of
+territorial equity rather than a complete theory of distributive
+justice.
+
+A different diagnostic considers the worst individual scheduled
+origin and departure-time outcome:
+
+$$
+F_{\mathrm{worst}}(x)=
+\max_{\substack{i\in I_C\\k:q_k>0}}z_{ik}(x).
+$$
+
+These quantities are not equivalent.
+
+An origin may have a favourable temporal mean while exhibiting
+severe accessibility deficits during particular departure periods.
+
+Both the spatial and temporal distributions of accessibility
+should therefore remain available for examination.
+
+## Demographic group indicators
+
+Where reliable demographic counts are available, the coverage
+and population-weighted cost indicators may also be calculated
+for defined population groups.
+
+Let p_i^(g) denote the number of residents belonging to group g
+at origin i.
+
+Group-specific denominators and population weights replace
+the total-population quantities in the relevant formulas.
+
+For the population aged 65 and over,
+
+$$
+0 \leq p_i^{(65+)} \leq p_i.
+$$
+
+A group indicator is undefined if its relevant population
+denominator is zero.
+
+Missing demographic counts must remain distinguishable from
+confirmed zero counts.
+
+Indicators calculated using common journey assumptions describe
+differences in the spatial distribution of population groups.
+
+They do not establish differences in individual mobility,
+healthcare need or observed passenger behaviour.
+
+No additional vulnerability coefficient is introduced in the
+initial model solely on the basis of demographic classification.
+
+## Distributional reporting
+
+Aggregate objective values do not fully describe the effects
+of a transport intervention.
+
+For each origin in the common evaluation support, define the
+change in mean bounded accessibility cost:
+
+$$
+\Delta_i(x)=\bar{z}_i(x)-\bar{z}_i(x_0).
+$$
+
+Negative values represent an improvement in the bounded cost
+relative to the baseline. Positive values represent deterioration.
+
+Scenario reporting should identify the distribution of these
+changes, the associated population weights and transitions
+between accessibility outcome states.
+
+A population-weighted share of origins with worsening accessibility
+can be defined as
+
+$$
+D(x)=
+\frac{1}{P_C}
+\sum_{i\in I_C}
+p_i\mathbf{1}_{\{\Delta_i(x)>0\}}.
+$$
+
+This quantity concerns deterioration in origin-level mean bounded
+cost. It does not capture every possible temporal deterioration
+or loss of coverage.
+
+Coverage changes and origin-level temporal outcomes must
+therefore remain available separately.
+
 ## Remaining formalisation
 
-The next stages will define:
+The next stage will define:
 
-- Temporal accessibility aggregation.
-- Coverage and population-weighted indicators.
-- Distributional and equity indicators.
-- Treatment of unresolved accessibility outcomes.
-- Intervention decision variables.
-- Resource constraints.
-- Multi-objective optimisation and sensitivity analysis.
+- Timetable intervention decision variables.
+- Candidate configuration constraints.
+- Resource proxies and their limitations.
+- Treatment of coverage within optimisation.
+- Efficiency and equity objective comparison.
+- Pareto dominance and candidate selection.
+- Sensitivity and robustness requirements.
 
-These definitions must be consistent with the journey
-admissibility rules established above.
+The candidate objectives defined above are not yet a complete
+optimisation policy.
+
+In particular, the priority assigned to coverage losses,
+bounded accessibility costs and territorial outcomes remains
+subject to explicit scientific review.
 
 ## References
 
