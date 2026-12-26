@@ -326,3 +326,85 @@ This investigation remains preliminary.
 
 No empirical accessibility calculation or timetable
 intervention evaluation has been performed.
+
+## Preliminary GTFS structural inspection
+
+Inspection date: 26 December 2026.
+
+The acquisition and inspection exercise was designed to establish whether the candidate archives contain sufficiently coherent scheduled transport records for further source investigation. It was not designed to establish network completeness, operational reliability or empirical accessibility.
+
+### Acquisition and provenance
+
+Four of the five candidate feeds were acquired and profiled. The Kamishihoro autonomous bus feed could not be acquired from the requested endpoint because the server returned HTTP 404. This observation does not establish that the service was withdrawn or that its data are unavailable from another institutional source.
+
+- Acquisition snapshot: `20261226T155657044Z`.
+- Inspection revision: `2`.
+- Acquisition manifest SHA-256: `b4e810b0cfbd4e6284294701acdac9eaf443e28bd228ef0c9dc1824aff019962`.
+- Original inspection SHA-256: `c4e53ccf8399dfbb608d26df2360b97a396f41f2a925c8afdc5579be6a95bc59`.
+- Revised inspection SHA-256: `10da67c4c496323b3d6029b71c2d9078bedd47d8f2aa941b0f7463c09e36f3ed`.
+- Inspector Git blob: `34daa4629f2cf727fc77f2d8735503b1b6a5e847`.
+- Synthetic tests Git blob: `e9c359af71cbf0fd3948b6b3397dca3d54bbb471`.
+
+The acquisition manifest, source archives and generated reports remain outside the repository. The original inspection report was preserved when the revised report was generated.
+
+| Feed | Status | Archive SHA-256 |
+| --- | --- | --- |
+| maniwa-maniwakun | PROFILED | `804546f21e2bc17058df8f486762109a5bec7f27610687b5349645dd3bbfb564` |
+| matsumoto-station | PROFILED | `99f883aa7e1ca31835c10d8f30e493943594954869ded11484813bbed1dfce07` |
+| matsumoto-regional | PROFILED | `c62b5a620919cf7c8f09bfa2da24b76c10f4106e184cbd5d641be03e2c241042` |
+| kamishihoro-community | PROFILED | `0d103ef1423dcab3a5b01f74aea22d8d4ecab50299390c318d65ca56f6f7ac01` |
+| kamishihoro-autonomous | NOT_INSPECTED | Not acquired |
+
+### Structural measurements
+
+| Feed | Routes | Trip definitions | Stop records | Stop occurrences |
+| --- | ---: | ---: | ---: | ---: |
+| maniwa-maniwakun | 3 | 33 | 337 | 1921 |
+| matsumoto-station | 17 | 588 | 462 | 15538 |
+| matsumoto-regional | 17 | 360 | 561 | 8242 |
+| kamishihoro-community | 1 | 5 | 30 | 228 |
+| Raw total | 38 | 986 | 1390 | 25929 |
+
+These totals are sums across source namespaces. They are not deduplicated counts of physical stops, distinct transport services or vehicle departures.
+
+The inspected tables contained no detected empty or duplicate keys within the checked key definitions, no detected unknown route, trip or stop references, and no trip definitions without stop-time records. All profiled route records declared `route_type=3`. The fixed-schedule checks detected no missing or invalid time values, invalid numeric sequences, duplicate numeric sequences or chronological inversions.
+
+The revised diagnostics also found no trips referencing services defined exclusively by removal exceptions and no incomplete chronology checks among the inspected stop occurrences.
+
+### Repeated stop visits and identifier namespaces
+
+| Feed | Trip definitions | Trips with repeated stop visits |
+| --- | ---: | ---: |
+| maniwa-maniwakun | 33 | 2 |
+| matsumoto-station | 588 | 0 |
+| matsumoto-regional | 360 | 90 |
+| kamishihoro-community | 5 | 5 |
+
+Among the 986 trip definitions, 97 contain at least one repeated stop visit. This observation supports the distinction between physical stops and ordered stop occurrences in the domain model. A repeated stop identifier within a trip is not a duplicate occurrence when its sequence identifies a different visit.
+
+The two Matsumoto feeds share 14 route identifier strings and 225 stop identifier strings, but no trip identifier strings. These intersections are not evidence of physical entity equivalence or duplicated services. Source namespaces must be preserved until entity reconciliation has been justified.
+
+### Declared calendar extents and exploratory date probes
+
+| Feed | Declared start | Declared end | Active trip definitions, 2026-12-28 | Active trip definitions, 2027-01-12 |
+| --- | --- | --- | ---: | ---: |
+| maniwa-maniwakun | 2026-04-01 | 2027-03-31 | 32 | 32 |
+| matsumoto-station | 2026-08-01 | 2028-03-31 | 357 | 357 |
+| matsumoto-regional | 2026-08-01 | 2028-03-31 | 254 | 249 |
+| kamishihoro-community | 2025-12-01 | 2027-03-31 | 0 | 5 |
+
+The date extents include regular calendar boundaries and declared calendar exceptions. They do not establish continuous service throughout the intervals. The two dates are exploratory probes, not selected experiment dates. The computed counts do not constitute observations of actual vehicle departures.
+
+The Kamishihoro community feed has no active trip definitions on the first probe and five on the second. Its underlying calendar conditions require examination before the difference can be attributed to a specific operational cause.
+
+No scheduled time value at or beyond 24 hours was observed in the four inspected feeds. This does not justify removing extended service-day times from the domain model.
+
+### Verification and remaining limitations
+
+The exploratory inspector uses the Python standard library. Thirteen synthetic tests passed locally on 26 December 2026, covering extended times, invalid and missing times, numeric sequence collisions, repeated stop visits, unordered input, chronology violations and calendar exceptions.
+
+The second inspection used the original acquisition snapshot. Comparable results remained unchanged after the diagnostic corrections. The original report and acquisition manifest were preserved.
+
+The exercise does not establish full GTFS compliance. In particular, optional transport semantics, geographic consistency, walking connectivity, service coverage, destination eligibility and reuse conditions remain to be qualified. Chronological consistency alone does not establish routing eligibility.
+
+No pilot territory has been selected. The next investigation must establish how the published feeds relate to the actual scheduled transport networks and whether population, healthcare and walking data can support a common analytical scope. No empirical accessibility or optimisation result is established.
