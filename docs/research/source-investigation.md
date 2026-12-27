@@ -566,3 +566,100 @@ These differences inform pilot selection but do not establish which municipality
 The remaining decision concerns the suitability of an explicitly bounded experimental network. It requires a justified transport scope, qualified origin and destination representations, pedestrian connection rules and documented temporal assumptions.
 
 No pilot territory, empirical experiment date or eligible healthcare destination set has been selected. No timetable intervention, pedestrian routing graph or empirical accessibility result has been produced.
+
+## Pilot territory selection
+
+Decision date: 27 December 2026.
+
+Matsumoto, Nagano Prefecture, municipality code `20202`, is selected as the initial development and experimental territory.
+
+The selection is based on the availability of complementary source types, the richness of the acquired scheduled transport records, the diversity of potential healthcare destinations and the institutional relevance of the research question. It is not based on an empirical accessibility ranking.
+
+### Institutional context and transport coverage
+
+Matsumoto introduced a reorganised bus service in 2023, with the municipality taking a greater role in network design and service provision. Its published transport policy addresses the maintenance, efficiency and usability of regional public transport.
+
+The municipality publishes GTFS-JP data through the GTFS Data Repository. Its official open-data page identifies CC BY 4.0 as the applicable licence, subject to the municipal terms of use.
+
+A manual comparison performed on 27 December 2026 compared the route names in the acquired GTFS coverage inventory with the categories and route listings published by Matsumoto City.
+
+| Published service category | Listed routes | Corresponding acquired GTFS route records |
+| --- | ---: | ---: |
+| Regular bus routes | 22 | 22 |
+| Community bus routes | 5 | 5 |
+| Municipal bus routes | 2 | 2 |
+| Locally operated community routes | 5 | 5 |
+| Total within the compared scope | 34 | 34 |
+
+All 34 acquired route records have corresponding route names in those published categories. This provides evidence that the two acquired feeds describe an identifiable scheduled bus network.
+
+The comparison was performed at route-name level. It does not establish exact equivalence between individual published timetables, stop sequences, route variants or operating dates. It also does not establish complete coverage of the local transport system.
+
+The municipality separately identifies railway services, demand-responsive transport and shared taxi services. These transport alternatives are outside the initial experimental network.
+
+The municipality also identifies everyday mobility, including healthcare journeys for older residents, as a purpose of its demand-responsive transport provision. This supports the institutional relevance of investigating healthcare accessibility, without establishing that the proposed model represents that service.
+
+Institutional references consulted on 27 December 2026:
+
+- Matsumoto City, GTFS-JP bus information data: https://www.city.matsumoto.nagano.jp/soshiki/222/88191.html
+- Matsumoto City, bus network maps and timetables, page updated 24 December 2026: https://www.city.matsumoto.nagano.jp/soshiki/222/3237.html
+- Matsumoto City, Gurutto Matsumoto bus service: https://www.city.matsumoto.nagano.jp/soshiki/222/50194.html
+- Matsumoto City, fare policy and route categories: https://www.city.matsumoto.nagano.jp/soshiki/222/181726.html
+- Matsumoto City, public transport plans: https://www.city.matsumoto.nagano.jp/soshiki/222/50181.html
+- Matsumoto City, public feedback and municipal responses: https://www.city.matsumoto.nagano.jp/site/yokosomayorsoffice/171585.html
+
+### Comparative rationale
+
+Kamishihoro remains relevant for studying very limited scheduled transport provision. However, the failure to acquire its second candidate feed and the small healthcare destination inventory restrict the initial experiment.
+
+Maniwa remains relevant for studying geographically dispersed populations and less intensive scheduled services. The three acquired routes provide a comparatively manageable dataset, but their representativeness of the broader transport network remains unresolved.
+
+Matsumoto combines a larger scheduled transport inventory with multiple service calendars, repeated stop visits, cross-feed identifier collisions and a larger healthcare destination inventory. These characteristics provide a wider range of cases for developing and verifying the analytical engine.
+
+The greater preparation cost is accepted because it addresses difficulties that a general regional mobility model must be able to represent. The production architecture must not depend on Matsumoto-specific identifiers, file layouts or source anomalies.
+
+Kamishihoro and Maniwa are retained as candidates for subsequent transferability experiments. Their analytical suitability has not been rejected.
+
+### Initial analytical scope
+
+The initial origin territory is the municipality of Matsumoto. The eventual population representation remains subject to mesh geography and confidentiality qualification.
+
+The initial scheduled transport network consists of the two acquired Matsumoto GTFS feeds, identified in the acquisition inventory as `matsumoto-station` and `matsumoto-regional`. Source namespaces and ordered stop occurrences must be preserved.
+
+The initial pedestrian infrastructure source is the acquired Chubu OpenStreetMap extract dated 25 December 2026. Network extraction, access rules, topology verification and origin and destination connections remain to be implemented.
+
+The initial healthcare inventory is the acquired MHLW hospital and clinic data dated 1 December 2026. Destination eligibility and consultation-time semantics remain to be established.
+
+Administrative origin boundaries are not automatic routing boundaries. Transport services, pedestrian paths and eligible destinations outside the municipality may be relevant to the experiment.
+
+The following matters remain outside the initial model scope:
+
+- Railway journeys.
+- Demand-responsive transport.
+- Shared and individual taxi journeys.
+- Private car journeys.
+- Real-time operational reliability.
+- Verified wheelchair accessibility.
+- Healthcare capacity and appointment availability.
+
+These exclusions limit the interpretation of the results. A destination that is unreachable within the modelled network is not necessarily unreachable in the actual transport system.
+
+### Conditions before empirical experimentation
+
+Territory selection does not establish empirical data validity.
+
+Before an empirical experiment is accepted, the following conditions must be addressed:
+
+- Temporal validity of the selected scheduled services.
+- Reconciliation of source namespaces and physical stop representations.
+- Independent verification of relevant mesh geography.
+- Explicit treatment of age-group confidentiality and aggregation.
+- Definition of eligible healthcare destinations.
+- Documented pedestrian access and connectivity rules.
+- Consistent coordinate reference system handling.
+- Independent numerical verification of the routing and accessibility calculations.
+- Explicit interpretation of excluded transport modes and missing source records.
+
+The transport reference date, departure-time scenarios, healthcare eligibility rules and walking parameters remain undecided.
+
+Matsumoto is the selected development pilot. No empirical accessibility or optimisation result is established.
