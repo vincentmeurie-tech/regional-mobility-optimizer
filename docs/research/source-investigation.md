@@ -408,3 +408,161 @@ The second inspection used the original acquisition snapshot. Comparable results
 The exercise does not establish full GTFS compliance. In particular, optional transport semantics, geographic consistency, walking connectivity, service coverage, destination eligibility and reuse conditions remain to be qualified. Chronological consistency alone does not establish routing eligibility.
 
 No pilot territory has been selected. The next investigation must establish how the published feeds relate to the actual scheduled transport networks and whether population, healthcare and walking data can support a common analytical scope. No empirical accessibility or optimisation result is established.
+
+## Further source qualification
+
+The investigations conducted on 26 December 2026 extended the structural screening to transport coverage, population geography, healthcare destinations and pedestrian infrastructure. Their purpose was to determine whether the available sources could support a common experimental scope. None of these investigations establishes empirical accessibility.
+
+### Transport coverage and source namespaces
+
+The transport coverage inventory confirmed that the four acquired GTFS feeds describe scheduled bus services without a frequencies table. Each contains an empty transfers table. Transfer feasibility must therefore be established separately rather than inferred from the presence of published transfer records.
+
+Boarding and alighting restrictions are present in the stop-time records. The routing model must distinguish the ability to remain on a vehicle from the ability to board or leave it at a particular occurrence.
+
+The Matsumoto station and regional feeds share 14 route identifier strings and 225 stop identifier strings. All 14 shared route identifiers have different route names. All 225 shared stop identifiers have different recorded names and coordinates. The regional feed also contains a trailing tab in its agency identifier.
+
+These observations rule out using unqualified identifier equality as a reconciliation procedure. Source identifiers must be retained without destructive normalisation. A common physical stop representation, where justified, must retain links to the original source records.
+
+The Kamishihoro community bus calendar declares regular service on Tuesdays, Wednesdays and Fridays. This explains the difference between the two exploratory date probes without requiring a calendar exception. The unavailable autonomous bus feed remains an unresolved coverage limitation.
+
+The published feeds have not been established as complete representations of their respective transport networks. Services absent from the acquired archives must not be interpreted as nonexistent.
+
+### Population and administrative geography
+
+The 2020 census mesh tables and the 2020 MLIT N03 administrative boundary archives were acquired for Hokkaido, Nagano and Okayama. The initial acquisition attempt was unsuccessful. A targeted recovery obtained all six candidate archives while preserving the original acquisition manifest.
+
+The acquired population tables use nine-digit mesh identifiers and contain the selected total population and age-group fields. The complete population tables required CP932 decoding, despite the initial header screening accepting UTF-8.
+
+| Prefecture | Mesh records | Age-suppressed records | Aggregation receiver records |
+| --- | ---: | ---: | ---: |
+| Hokkaido | 40609 | 20248 | 9337 |
+| Nagano | 13755 | 2912 | 2065 |
+| Okayama | 12613 | 3218 | 2224 |
+| Total | 66977 | 26378 | 13626 |
+
+No empty, structurally invalid or duplicate mesh identifier was detected within the inspected prefecture tables. No cross-prefecture identifier overlap was observed among those three tables.
+
+The confidentiality linkage inspection verified 13626 reciprocal groups involving 26378 suppressed meshes. The protected age-group fields were retained as nonnumeric source values rather than interpreted as zeros.
+
+The original row-wise age consistency check reported 3377 cases in which the recorded population aged 65 or older exceeded the recorded total population. All detected cases occurred on aggregation receiver records. The pattern is consistent with different aggregation scopes for the published fields and cannot be interpreted as a simple individual-mesh population inconsistency. Protected values have not been reconstructed or redistributed.
+
+The administrative boundary investigation identified the candidate municipalities by both their recorded names and codes.
+
+| Municipality | Code | Center-inside meshes | Fully contained meshes | Partial intersections |
+| --- | --- | ---: | ---: | ---: |
+| Kamishihoro | 01633 | 164 | 157 | 12 |
+| Matsumoto | 20202 | 854 | 805 | 102 |
+| Maniwa | 33214 | 984 | 948 | 63 |
+
+The three selected municipal polygons passed the Shapely geometry validity check without repair. Their source coordinate reference system declarations refer to JGD2011, EPSG:6668.
+
+The mesh coordinates were derived from the standard grid coding convention. They have not yet been compared independently with institutional mesh geometries.
+
+| Municipality | Raw population sum, center inside | Raw population sum, fully contained |
+| --- | ---: | ---: |
+| Kamishihoro | 4782 | 4740 |
+| Matsumoto | 241475 | 232837 |
+| Maniwa | 42747 | 42265 |
+
+These are descriptive sums under two different spatial inclusion rules, not qualified municipal population estimates. Boundary allocation remains unresolved. The prefecture tables must not be assumed to contain all population contributions to a mesh extending across a prefectural boundary.
+
+The 2020 demographic reference year also differs from the 2026 and 2027 transport reference periods. The experimental interpretation must retain this temporal distinction.
+
+### Healthcare destination sources
+
+Six healthcare source artifacts were acquired and screened: the national 2020 MLIT P04 archive, four MHLW facility and specialty-hours archives dated 1 December 2026, and the MHLW data dictionary.
+
+The recent MHLW facility tables contain 7726 hospital records and 81048 clinic records. No empty or duplicate facility identifier was detected within either table, and no identifier overlap was detected between the two tables.
+
+The associated specialty-hours tables contain 251862 hospital records and 676929 clinic records. No unknown facility reference was detected. Every inspected facility identifier has at least one associated schedule record.
+
+The initial municipality selection returned no facilities because the source municipality field contains three characters rather than a complete five-character municipality code. The revised inspection concatenated the two-character prefecture code with the three-character municipality code. National profiling results remained unchanged.
+
+| Municipality | Hospitals | Clinics | Facilities with numeric nonzero coordinates in range | Facilities with an ascending consultation-time pair |
+| --- | ---: | ---: | ---: | ---: |
+| Kamishihoro | 0 | 2 | 2 | 2 |
+| Matsumoto | 16 | 180 | 179 | 192 |
+| Maniwa | 6 | 26 | 32 | 32 |
+
+All 230 municipality-matched facility records also contain the expected municipal name in their recorded addresses. This provides corroborating evidence for the composite identifier convention, but does not independently establish spatial accuracy.
+
+Seventeen Matsumoto clinic records have zero coordinate values. Their locations cannot be inferred from those values, and they must not be silently removed from coverage assessments.
+
+The schedule tables contain empty, ascending, equal and reversed time pairs. Their clinical and temporal semantics require further qualification. The presence of an ascending pair does not establish appointment availability, acceptance of new patients or eligibility for a particular healthcare service.
+
+The historical P04 archive remains available as a separate source. No cross-source facility reconciliation has been performed.
+
+Facilities outside the origin municipality may remain valid destinations. Administrative boundaries must not be treated as automatic restrictions on healthcare access.
+
+### Pedestrian infrastructure sources
+
+Three regional OpenStreetMap extracts were acquired from Geofabrik. All downloads matched their available provider MD5 checksums and were assigned local SHA-256 fingerprints.
+
+The three PBF headers report the same replication timestamp, 25 December 2026 at 21:21:35 UTC.
+
+| Extract | Bytes | SHA-256 |
+| --- | ---: | --- |
+| Hokkaido | 190595633 | `fdcc649040209e9740f78fb19463613b140feb8d13c30182848e4d85a610f268` |
+| Chubu | 526316297 | `0fa91a767e635021077a10c7097bc925b66a304856c6a4cd5542c0503adc6067` |
+| Chugoku | 240188684 | `f841312f44bf18f7b337ccb7ca70f56ef766b687ca0ed89549fe570d764e65a9` |
+
+The screening traversed 123058957 regional node records and detected no invalid node location. The combined download size was 957100614 bytes.
+
+The spatial screening used the candidate municipality bounding boxes expanded by 0.03 degrees in each coordinate direction. These envelopes are exploratory and do not define a maximum walking distance or a validated routing boundary.
+
+| Municipality | Nodes in envelope | Highway-tagged ways with a node in envelope | Highway segments with both endpoints in envelope |
+| --- | ---: | ---: | ---: |
+| Kamishihoro | 314214 | 4210 | 79097 |
+| Matsumoto | 2010907 | 70031 | 508277 |
+| Maniwa | 532246 | 18451 | 253625 |
+
+The inspection counted ordered node pairs rather than constructing routing edges. It did not establish connectivity or pedestrian permission. A way crossing an envelope without an internal node may have been omitted.
+
+| Municipality | Footway records | Path records | Steps records | Ways explicitly tagged foot=no |
+| --- | ---: | ---: | ---: | ---: |
+| Kamishihoro | 78 | 246 | 5 | 0 |
+| Matsumoto | 6469 | 4842 | 496 | 431 |
+| Maniwa | 192 | 2588 | 49 | 463 |
+
+Explicit pedestrian permission is sparsely recorded. The foot attribute is absent from 4184 of 4210 highway-tagged ways in Kamishihoro, 69187 of 70031 in Matsumoto, and 17913 of 18451 in Maniwa.
+
+The absence of a sidewalk or pedestrian access attribute does not establish the absence of infrastructure or permission. Future graph construction must apply documented access rules and retain the distinction between explicit restrictions, inferred defaults and unresolved conditions.
+
+Only four screened highway-tagged ways contain a wheelchair attribute, all within the Matsumoto envelope. General pedestrian accessibility must therefore not be presented as verified wheelchair accessibility.
+
+The source extracts are retained separately from the repository. OpenStreetMap attribution and its ODbL reuse conditions must be respected in subsequent data products.
+
+Source: OpenStreetMap contributors, regional extracts distributed by Geofabrik.
+
+- https://www.openstreetmap.org/copyright
+- https://download.geofabrik.de/asia/japan.html
+
+### Investigation provenance
+
+The following reviewed reports and source snapshots are retained outside the repository. Their hashes identify the artifacts used to prepare this investigation.
+
+| Investigation | Snapshot or analysis identifier | Report SHA-256 |
+| --- | --- | --- |
+| Transport coverage | `20261226T155657044Z` | `39935cf5cb824822be67b480ba423726ea25d1ecc24df4cbdb58e317884738db` |
+| Population and geography | `profiling-20261226T203636677Z` | `5846917c49ff29c07f6ea1541ded4ef6bc5e72ab7390759329de6bde27fb57e3` |
+| Spatial qualification | `spatial-20261226T204147448Z` | `3295dba162f9c1b6e4a64077b8a31c40f9753f44da430d573b72fc22747e2889` |
+| Healthcare reconciliation | `municipality-reconciliation-20261226T220904615Z` | `209d6d23729c4d61121bab78ccba035c90b050ed153bd0b08389606398763bc9` |
+| Pedestrian screening | `20261226T221920027Z` | `d0fa9119f3a70a52bf2fe334bd8c61c0f786463122e498a23d0c09c03beb41cd` |
+
+The exploratory procedures used Python 3.13.17. Spatial qualification used NumPy 2.2.6, Shapely 2.1.2 and GEOS 3.13.1. Pedestrian source screening used PyOsmium 4.4.0 in a separate environment.
+
+These dependencies were introduced for local investigation. They do not constitute production engine dependencies or decisions about the C# implementation.
+
+### Implications for pilot selection
+
+Kamishihoro provides a small scheduled network and few identified healthcare destinations, but the missing autonomous bus feed creates a significant unresolved coverage question.
+
+Maniwa provides a geographically dispersed candidate population, multiple healthcare destinations and a manageable acquired timetable. The representativeness of its three acquired routes remains an unresolved condition.
+
+Matsumoto provides the largest acquired timetable and healthcare destination inventory, together with a more varied set of routing and source reconciliation cases. Its larger data volume and source namespace collisions increase the preparation requirements.
+
+These differences inform pilot selection but do not establish which municipality has the best transport accessibility. Neither raw source size nor the number of published services is a measure of population-weighted accessibility.
+
+The remaining decision concerns the suitability of an explicitly bounded experimental network. It requires a justified transport scope, qualified origin and destination representations, pedestrian connection rules and documented temporal assumptions.
+
+No pilot territory, empirical experiment date or eligible healthcare destination set has been selected. No timetable intervention, pedestrian routing graph or empirical accessibility result has been produced.
