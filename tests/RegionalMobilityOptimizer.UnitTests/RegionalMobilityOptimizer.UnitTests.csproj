@@ -21,6 +21,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\RegionalMobilityOptimizer.Cli\RegionalMobilityOptimizer.Cli.csproj" />
+    <ProjectReference Include="..\..\src\RegionalMobilityOptimizer.Domain\RegionalMobilityOptimizer.Domain.csproj" />
   </ItemGroup>
 
 </Project>
