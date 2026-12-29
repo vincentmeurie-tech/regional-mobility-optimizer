@@ -6,9 +6,7 @@ Regional Mobility Optimizer combines scheduled transport
 routing, population-weighted accessibility measurement and
 multi-objective timetable comparison.
 
-Successful software execution does not establish that the
-calculated quantities are mathematically correct or that
-the underlying model adequately represents the territory.
+Successful software execution does not establish that the calculated quantities are mathematically correct or that the underlying model adequately represents the territory. Computers are quite capable of producing precise answers to poorly specified questions.
 
 This strategy establishes verification procedures for the
 [software requirements](requirements.md) and the analytical
@@ -38,17 +36,14 @@ within explicitly documented limitations.
 
 These activities provide different forms of evidence.
 
-Correct computation within an incomplete transport model
-does not establish accessibility in the real territory.
+Correct computation within an incomplete transport model does not establish accessibility in the real territory. An impeccable calculation on an incomplete network can still give a thoroughly misleading account of the territory.
 
 Likewise, reliable institutional source records do not
 establish the correctness of a routing implementation.
 
 ## Existing verification baseline
 
-The current repository contains an initial command-line
-application and automated verification of its supported
-help and argument-validation behaviour.
+The original verification baseline consisted of the initial command-line application and automated verification of its supported help and argument-validation behaviour.
 
 The established continuous integration workflow restores,
 builds and tests the solution in Windows and Linux
@@ -57,12 +52,11 @@ environments.
 The initial verification baseline contains seven unit-test
 cases and seven command-line functional cases.
 
-These checks concern the existing application bootstrap.
-They do not yet verify transport routing, accessibility
-aggregation or timetable optimisation.
+Those original checks concerned the application bootstrap, not transport routing, accessibility aggregation or timetable optimisation.
 
-Existing checks shall remain operational as analytical
-functionality is introduced.
+Existing checks shall remain operational as analytical functionality is introduced.
+
+The Phase 3.1.B local consolidation subsequently verified 190 C# tests, 13 Python tests and seven CLI functional tests. Independent GTFS ingestion comparisons reproduced four feed-date cases, covering 1,217 dated trip instances and 30,017 dated stop occurrences, without detected divergence. See the [GTFS ingestion validation report](research/gtfs-ingestion-validation.md). These results establish evidence for the tested ingestion behaviour, not empirical accessibility, routing correctness or operational feasibility.
 
 ## Verification levels
 
@@ -860,9 +854,7 @@ representation and temporal assumptions.
 Operational feasibility and actual healthcare access
 must remain distinct from modelled scheduled accessibility.
 
-A favourable optimisation result does not establish
-that the corresponding intervention is deployable or
-socially preferable.
+A favourable optimisation result does not establish that the corresponding intervention is deployable or socially preferable. A candidate timetable that performs well on paper does not acquire a vehicle, a driver or an operating budget by mathematical necessity.
 
 The scientific limitations of the proof of concept
 shall accompany its reported results.

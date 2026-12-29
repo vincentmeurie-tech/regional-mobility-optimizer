@@ -7,9 +7,7 @@ demographic and scheduled transport information to
 evaluate accessibility and restricted timetable
 interventions.
 
-The correctness of these calculations depends on the
-meaning, completeness and compatibility of the information
-exchanged between analytical stages.
+The calculations can only be as meaningful as the information exchanged between them. Correct arithmetic is of limited assistance when two quantities refer to different populations, periods or geographical units.
 
 This document defines the initial logical data contracts
 required by the [software architecture](architecture.md),
@@ -60,7 +58,7 @@ information states where relevant:
 - Information outside the applicable study scope.
 - An analytical operation that has not been completed.
 
-These states are not interchangeable.
+These states are not interchangeable. An empty field is not an invitation to invent a value. In particular, replacing missing information with zero may make a calculation easier while making its interpretation considerably less defensible.
 
 A missing population count shall not become zero.
 
@@ -83,9 +81,7 @@ documented granularity and uniqueness rule.
 Source identifiers shall be interpreted within their
 verified source namespace.
 
-Identifiers from unrelated datasets shall not be
-assumed to designate the same entity merely because
-their string representations agree.
+Identifiers from unrelated datasets shall not be assumed to designate the same entity merely because their string representations agree. The two Matsumoto GTFS feeds provide a practical illustration: identical raw stop identifiers cannot, by themselves, establish the identity of a physical stop.
 
 Normalisation procedures must preserve relevant
 source identifiers, including meaningful leading
@@ -95,8 +91,7 @@ Duplicate records shall be rejected, reconciled or
 retained according to an explicit contract-specific
 policy.
 
-Silent last-record-wins processing is not sufficient
-for resolving contradictory institutional records.
+Silent last-record-wins processing is not sufficient for resolving contradictory institutional records. The order in which a file happens to be read is not a particularly convincing method of determining which institution is right.
 
 ## DC-001: Source provenance
 

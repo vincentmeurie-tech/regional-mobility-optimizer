@@ -6,9 +6,7 @@ Accepted.
 
 ## Context
 
-The absence of an admissible journey within a usable
-model is scientifically distinct from insufficient
-information to determine whether a journey exists.
+Not finding an admissible journey in a usable transport model and lacking the information required to look for one are two scientifically different situations. The former supports a conclusion about the model. The latter establishes a limitation of our knowledge.
 
 An out-of-scope request is different from both.
 
@@ -47,13 +45,9 @@ unreachable observations.
 A nullable numerical duration could represent a
 determined or missing quantity.
 
-However, null alone cannot distinguish confirmed
-inaccessibility, insufficient information and
-out-of-scope requests.
+However, null alone cannot distinguish confirmed inaccessibility, insufficient information and out-of-scope requests. A convenient absence of a value in memory is not a satisfactory account of the reason why that value is absent.
 
-A numerical sentinel could simplify some numerical
-representations but risks confusing a modelling
-convention with an actual travel duration.
+A numerical sentinel could simplify some numerical representations but risks confusing a modelling convention with an actual travel duration. Assigning a resident an arbitrary journey of several hours may help an optimiser perform a calculation; it does not establish that the resident can make such a journey.
 
 Positive infinity remains useful in the mathematical
 shortest-path formulation, but it does not represent

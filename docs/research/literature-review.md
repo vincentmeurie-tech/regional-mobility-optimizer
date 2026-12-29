@@ -6,12 +6,17 @@ The initial research question concerns the distribution of access to
 essential services in Japanese communities where public transport
 resources are constrained.
 
-A transport network can perform efficiently according to operational
-indicators while leaving part of the population with limited access
-to essential destinations. The assessment of transport interventions
-therefore requires indicators that describe the opportunities
-available to residents, rather than only the performance of vehicles
-or infrastructure.
+A transport network may perform admirably according to its
+operational indicators while providing distinctly less admirable
+opportunities to some of the people it is intended to serve.
+
+A vehicle completing its scheduled journey efficiently is one
+achievement. A resident being able to reach an essential
+destination is another.
+
+The assessment of transport interventions therefore requires
+indicators describing the opportunities available to residents,
+rather than only the performance of vehicles or infrastructure.
 
 This document presents an initial targeted narrative review. Its
 purpose is to establish the conceptual foundations of the proof of
@@ -45,9 +50,14 @@ The finalised estimate for 1 July 2026 placed the population aged
 65 and over at 36.154 million, representing 29.5 percent of the
 national population [1].
 
-These figures describe the national demographic context. They do
-not establish the extent of transport disadvantage in any specific
-municipality.
+These figures establish the scale of the national demographic
+context. They do not tell us where the population experiences
+transport difficulties, how severe those difficulties are, or
+which interventions might address them.
+
+A national proportion is a useful starting point. Applying it
+indiscriminately to every Japanese municipality would be a
+rather less useful way of proceeding.
 
 In March 2026, the Ministry of Land, Infrastructure, Transport and
 Tourism reported approximately 2,500 transport gaps nationwide.
@@ -89,6 +99,11 @@ using repeated departure-time calculations.
 Their methodological approach illustrates why a single routing
 query is insufficient to characterise a scheduled network.
 
+A timetable that offers an excellent connection at eight in the
+morning may offer very little to someone who needs to travel
+three hours later. The infrastructure has not moved; the
+opportunity to use it has.
+
 For the proposed proof of concept, accessibility will be examined
 over a defined set of departure times. The temporal sampling
 resolution and aggregation procedure remain open design decisions.
@@ -122,6 +137,10 @@ of inaccessible locations require explicit justification.
 
 A numerical result cannot determine which distribution of
 accessibility a public authority ought to consider acceptable.
+
+Mathematics can reveal the consequences of a choice under
+specified assumptions. It cannot confer democratic legitimacy
+on that choice merely by expressing it to several decimal places.
 
 ## Prior Japanese research on timetable planning
 
@@ -233,6 +252,11 @@ financial expenditure.
 The project does not claim to introduce accessibility assessment,
 transport equity or rural bus timetable optimisation as new
 scientific concepts.
+
+The reviewed Japanese studies already address problems closely
+related to those investigated here. Rediscovering an existing
+research question under a new software project name would not
+constitute a particularly convincing claim to scientific novelty.
 
 Its intended contribution is an independent, reproducible
 implementation and empirical investigation under explicitly

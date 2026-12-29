@@ -10,6 +10,12 @@ The initial framework concerns the representation of walking
 and scheduled public transport, the admissibility of journeys
 and the computation of earliest arrival times.
 
+The objective is to represent the movements a resident may
+undertake under explicit assumptions. A network drawn on a map
+is only part of that representation. A scheduled connection
+also requires compatible times, admissible movements and
+sufficient information to establish that the journey exists.
+
 The framework also defines temporal aggregation, population
 coverage and candidate distributional accessibility indicators.
 The framework defines a constrained timetable intervention
@@ -67,6 +73,11 @@ infinity.
 
 The mathematical use of infinity does not imply that missing
 source data should be encoded as an infinite travel duration.
+
+An empty path set and an incompletely known path set are two
+different mathematical situations. Giving both the same
+numerical value would achieve considerable simplicity at the
+rather unfortunate expense of meaning.
 
 For finite graphs with non-negative weights, Dijkstra's
 shortest-path algorithm provides a reference method [1].
@@ -397,6 +408,10 @@ chronological references.
 
 The earliest outward arrival alone does not establish
 round-trip feasibility.
+
+Finding a way to reach a hospital is a useful beginning to a
+healthcare journey. Finding a way home after the intended
+activity is not an entirely negligible continuation of it.
 
 If several destinations are eligible, examining only the
 earliest outward destination may omit feasible alternatives.
@@ -735,6 +750,16 @@ among reachable observations decreases to 20 minutes, although
 confirmed population coverage decreases from 100 percent to
 50 percent.
 
+The indicator has improved by 60 percent. Half the population
+has lost confirmed access.
+
+If the objective were merely to improve this conditional
+average, one could obtain remarkably encouraging figures by
+removing the least favourable observations from its denominator.
+
+The calculation is not at fault. The error would consist in
+mistaking the quantity being calculated for overall accessibility.
+
 The conditional mean must therefore be reported alongside
 coverage and outcome shares.
 
@@ -885,6 +910,11 @@ It does not weight that maximum by the population of the origin.
 The criterion represents one possible interpretation of
 territorial equity rather than a complete theory of distributive
 justice.
+
+Giving particular attention to the worst-served populated
+origin is an explicit analytical and normative choice. It does
+not become a universal definition of fairness simply because
+a maximum can be written compactly in an equation.
 
 A different diagnostic considers the worst individual scheduled
 origin and departure-time outcome:
@@ -1164,6 +1194,12 @@ be represented in the available timetable data.
 Equal values of V therefore do not establish equal operating
 costs, equal fleet requirements or financial neutrality.
 
+Moving a scheduled trip may preserve its duration while altering
+the resources needed to operate it in conjunction with other
+trips. The vehicle and its driver remain physical constraints,
+even when the proposed timetable is exceptionally well behaved
+on paper.
+
 Observed economic costs and resource consumption must remain
 distinct from such analytical proxies.
 
@@ -1379,6 +1415,13 @@ constraints, evaluation support and candidate space.
 It does not establish social desirability or operational
 feasibility.
 
+A Pareto frontier describes the trade-offs remaining within
+the investigated mathematical problem. Selecting a preferred
+alternative requires a further judgement about those trade-offs.
+
+The frontier is an analytical result, not a substitute for
+the decision process.
+
 ## Baseline comparison and optional protections
 
 The reference configuration must remain identifiable
@@ -1563,12 +1606,16 @@ their interpretation, the candidate intervention family
 and an initial multi-objective comparison procedure.
 
 Several numerical parameters and implementation decisions
-remain conditional on the forthcoming source investigation.
+remain conditional on source qualification and scientific review.
 
-In particular, the eligible study territory, spatial
+The initial source investigation has subsequently selected
+Matsumoto as the development and experimental territory.
+
+That decision does not establish the adequacy of the spatial
 representation, timetable coverage, operational constraints,
-walking assumptions and intervention limits have not yet
-been established from validated empirical inputs.
+walking assumptions or intervention limits. These matters still
+require appropriate evidence before the corresponding empirical
+results can be interpreted.
 
 The framework provides a basis for functional requirements,
 software architecture and reference-case design.

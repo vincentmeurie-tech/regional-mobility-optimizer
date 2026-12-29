@@ -56,16 +56,12 @@ testing benefits justify them.
 A single unrestricted project would reduce initial
 project-configuration effort.
 
-However, the absence of explicit dependency boundaries
-would make it easier for source acquisition, analytical
-calculations and presentation concerns to become coupled.
+The initial saving in project configuration may eventually be paid for in coupling between source acquisition, analytical calculations and presentation. A single unrestricted project therefore offers convenience at the point where it is cheapest and introduces risk at the point where changes can become expensive.
 
 A more extensively layered architecture could provide
 additional assembly-level isolation.
 
-The current proof-of-concept scope does not establish
-a need for a separate assembly for each algorithm,
-source adapter or application operation.
+The current proof-of-concept scope does not establish a need for a separate assembly for each algorithm, source adapter or application operation. A dependency boundary is useful when it prevents an actual unwanted dependency, not when it merely adds another project to the solution.
 
 Independently deployed services would introduce
 communication and operational concerns unrelated to
@@ -86,9 +82,7 @@ Some cross-cutting validation concerns will require
 coordination between the domain and acquisition
 boundaries.
 
-The modular structure does not require a dependency
-injection framework or a particular enterprise
-architecture pattern.
+The modular structure does not require a dependency injection framework or a particular enterprise architecture pattern. Abstraction is a means of controlling complexity, not a requirement to manufacture additional complexity in advance.
 
 ## Reconsideration conditions
 

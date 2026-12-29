@@ -2,9 +2,7 @@
 
 ## Purpose
 
-This directory records decisions that materially affect the
-architecture, analytical semantics or reproducibility of
-Regional Mobility Optimizer.
+This directory records decisions that materially affect the architecture, analytical semantics or reproducibility of Regional Mobility Optimizer. Software architecture is largely a succession of choices made under incomplete information. Recording only their conclusions would conceal much of the reasoning that makes them worth examining.
 
 The records explain the context of each decision, its
 alternatives, its expected consequences and the conditions
@@ -43,9 +41,7 @@ under which they were rejected materially change.
 
 ## Outstanding decisions
 
-The initial records deliberately exclude choices that
-require additional source evidence or implementation
-measurements.
+The initial records deliberately excluded choices that required additional source evidence or implementation measurements. The list below records the questions outstanding at the original design milestone, rather than a live register of unresolved implementation tasks.
 
 Outstanding decisions include:
 
@@ -60,11 +56,11 @@ Outstanding decisions include:
 - External geospatial and optimisation dependencies.
 - Candidate search performance and resource thresholds.
 
-These questions shall be examined during source investigation
-and subsequent implementation.
+These questions shall be examined during source investigation and subsequent implementation.
 
-A technology is not considered selected merely because it
-has been identified as a candidate.
+The subsequent source investigation selected Matsumoto as the pilot territory, and the Phase 3.1.B work has independently cross-validated scheduled-trip ingestion from two retained GTFS archives. See the [source investigation](../research/source-investigation.md) and [GTFS ingestion validation](../research/gtfs-ingestion-validation.md). These advances are not evidence that every outstanding architectural question has been resolved.
+
+A technology is not considered selected merely because it has been identified as a candidate. A list of promising libraries is an inventory of possibilities, not an architecture.
 
 ## Decision maintenance
 

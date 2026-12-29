@@ -12,8 +12,7 @@ The principal architectural concern is the separation of
 source-specific concerns from transport representation,
 routing, accessibility evaluation and intervention comparison.
 
-A change in a source file format should not require a change
-to the mathematical definition of accessibility.
+A change in a file format has no business changing the mathematical definition of accessibility. The transport system has not changed merely because its description has acquired a different extension.
 
 Similarly, a change in routing implementation should not
 silently change the admissible journey definition or the
@@ -33,9 +32,7 @@ The project does not currently require independently deployed
 services, distributed persistence, a hosted execution service
 or a permanent application server.
 
-Introducing these mechanisms without an established requirement
-would increase implementation and operational complexity
-without addressing the present research problem.
+Distributing an application does not, by itself, solve a transport problem. Introducing independently deployed services without an established requirement would add implementation and operational complexity to an experiment that does not currently need either.
 
 The existing command-line application remains the initial
 execution boundary.
@@ -75,12 +72,9 @@ tests/
   RegionalMobilityOptimizer.UnitTests/
 ```
 
-The command-line project and initial unit-test project
-already exist.
+The command-line application and unit-test project formed the original solution. By the Phase 3.1.B consolidation, the Domain and Infrastructure projects also exist in the development solution, with verified transport-domain and GTFS ingestion components.
 
-The other production projects are proposed boundaries.
-They will be introduced incrementally when their first
-verified responsibilities are implemented.
+The project structure above describes the intended architecture, not a declaration that every component is operational. The Engine remains a proposed boundary at this milestone. Further components will be introduced incrementally as their first verified responsibilities are implemented.
 
 Integration and independent validation test organisation
 will be established through the validation strategy.
@@ -642,9 +636,7 @@ requirements.
 It provides a basis for detailed domain modelling,
 data contract design and incremental implementation.
 
-Acceptance of this document does not establish that
-the proposed boundaries exist in the solution or that
-the specified behaviour has been implemented.
+Acceptance of the original architecture design did not establish that every proposed boundary existed or that its specified behaviour had been implemented. Those claims require implementation evidence for the corresponding revision.
 
 Architectural compliance, scientific correctness and
 resource performance must be verified separately.

@@ -23,8 +23,7 @@ the purpose of the changes.
 Before integration, the proposed changes must be reviewed and
 the corresponding continuous integration checks must succeed.
 
-A successful automated check does not replace code review or
-scientific review.
+A green test report is useful evidence, not a certificate of scientific truth. A successful automated check does not replace code review or scientific review.
 
 ## Testing
 
@@ -59,8 +58,7 @@ on the relevant execution environments.
 
 ## Dependency management
 
-A dependency should be introduced only when its technical
-contribution justifies its maintenance and compatibility costs.
+A dependency should be introduced only when its technical contribution justifies its maintenance and compatibility costs. Installing a package is generally the inexpensive part of owning it.
 
 Dependency versions and their associated purposes must remain
 identifiable.
@@ -87,8 +85,7 @@ An increment is accepted when its requirements have been addressed,
 its relevant tests have been executed, its changes have been
 reviewed and the results have been documented.
 
-Scientific claims require evidence beyond successful compilation
-and software tests.
+Scientific claims require evidence beyond successful compilation and software tests. A program can faithfully execute an incorrect assumption, and it may do so with remarkable consistency.
 
 Unverified assumptions and unresolved limitations must remain
 explicit.

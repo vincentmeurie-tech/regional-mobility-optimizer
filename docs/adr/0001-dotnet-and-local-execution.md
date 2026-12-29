@@ -48,16 +48,12 @@ A Python-first analytical implementation could reduce
 initial exploratory development effort and benefit from
 the available scientific computing ecosystem.
 
-However, adopting it as the principal implementation
-would not satisfy the established C# engineering objective
-of this project.
+Python is a credible alternative for the analytical work itself. The choice of C# is instead motivated by the explicit engineering objective of this project. Presenting that choice as a universal technical superiority would be considerably more ambitious than the available evidence permits.
 
 A hosted analytical service could provide remote access
 and additional execution resources.
 
-The current requirements do not justify its operational
-complexity, recurring resource requirements or additional
-security responsibilities.
+The current requirements do not justify its operational complexity, recurring resource requirements or additional security responsibilities. Distributing computation is not the same thing as reducing the amount of computation.
 
 ## Consequences
 
@@ -74,8 +70,7 @@ justification.
 Independent validation may require additional reference
 implementations or tooling.
 
-Local execution does not guarantee that all candidate
-spaces will be practical to explore exhaustively.
+Local execution does not guarantee that all candidate spaces will be practical to explore exhaustively. Combinatorial growth is not particularly sensitive to the enthusiasm of the person who selected the hardware.
 
 ## Reconsideration conditions
 

@@ -16,6 +16,16 @@ conditions have been examined.
 The presence of an institutional publication does not
 establish the adequacy of the corresponding dataset.
 
+A download link establishes that a file may be obtainable.
+The rather more interesting questions concern what the file
+actually contains, what it omits and what its contents allow
+us to conclude.
+
+The following investigation preserves the chronology of source
+discovery, acquisition, qualification and territory selection.
+Earlier unresolved decisions are recorded as they stood at
+the relevant stage of the investigation.
+
 ## Population and geography
 
 ### SRC-001: Population mesh statistics
@@ -289,7 +299,7 @@ of candidate areas:
 The number of published routes is not a sufficient
 measure of transport coverage.
 
-No candidate territory has been selected.
+At this preliminary screening stage, no candidate territory had been selected.
 
 ## Acquisition and provenance
 
@@ -301,6 +311,9 @@ URL, acquisition time, byte size and SHA-256 hash.
 
 Current-feed URLs may return different archive
 content at different acquisition times.
+
+A URL identifies where a file may be retrieved, not necessarily
+which version of that file was used in an earlier calculation.
 
 The acquired archive must therefore remain distinct
 from its mutable download URL.
@@ -380,9 +393,15 @@ The revised diagnostics also found no trips referencing services defined exclusi
 | matsumoto-regional | 360 | 90 |
 | kamishihoro-community | 5 | 5 |
 
-Among the 986 trip definitions, 97 contain at least one repeated stop visit. This observation supports the distinction between physical stops and ordered stop occurrences in the domain model. A repeated stop identifier within a trip is not a duplicate occurrence when its sequence identifies a different visit.
+Among the 986 trip definitions, 97 contain at least one repeated stop visit. This observation supports the distinction between physical stops and ordered stop occurrences in the domain model.
 
-The two Matsumoto feeds share 14 route identifier strings and 225 stop identifier strings, but no trip identifier strings. These intersections are not evidence of physical entity equivalence or duplicated services. Source namespaces must be preserved until entity reconciliation has been justified.
+A repeated stop identifier within a trip is not a duplicate occurrence when its sequence identifies a different visit. A bus following a loop may legitimately return to a stop from which it previously departed. A data-cleaning procedure that removes the second visit as a duplicate would make the timetable rather tidier and considerably less accurate.
+
+The two Matsumoto feeds share 14 route identifier strings and 225 stop identifier strings, but no trip identifier strings.
+
+There is nothing particularly surprising about two source systems choosing the same identifier. Treating that coincidence as proof of physical entity equivalence would be a considerably more consequential assumption.
+
+These intersections are not evidence of physical entity equivalence or duplicated services. Source namespaces must be preserved until entity reconciliation has been justified.
 
 ### Declared calendar extents and exploratory date probes
 
@@ -407,7 +426,7 @@ The second inspection used the original acquisition snapshot. Comparable results
 
 The exercise does not establish full GTFS compliance. In particular, optional transport semantics, geographic consistency, walking connectivity, service coverage, destination eligibility and reuse conditions remain to be qualified. Chronological consistency alone does not establish routing eligibility.
 
-No pilot territory has been selected. The next investigation must establish how the published feeds relate to the actual scheduled transport networks and whether population, healthcare and walking data can support a common analytical scope. No empirical accessibility or optimisation result is established.
+At the end of this structural inspection, no pilot territory had yet been selected. The subsequent investigation needed to establish how the published feeds related to the actual scheduled transport networks and whether population, healthcare and walking data could support a common analytical scope. No empirical accessibility or optimisation result was established.
 
 ## Further source qualification
 
@@ -561,11 +580,15 @@ Maniwa provides a geographically dispersed candidate population, multiple health
 
 Matsumoto provides the largest acquired timetable and healthcare destination inventory, together with a more varied set of routing and source reconciliation cases. Its larger data volume and source namespace collisions increase the preparation requirements.
 
-These differences inform pilot selection but do not establish which municipality has the best transport accessibility. Neither raw source size nor the number of published services is a measure of population-weighted accessibility.
+These differences inform pilot selection but do not establish which municipality has the best transport accessibility.
+
+A larger timetable provides more material for examining the operation of an analytical engine. It does not necessarily provide more useful transport opportunities to the population.
+
+Neither raw source size nor the number of published services is a measure of population-weighted accessibility.
 
 The remaining decision concerns the suitability of an explicitly bounded experimental network. It requires a justified transport scope, qualified origin and destination representations, pedestrian connection rules and documented temporal assumptions.
 
-No pilot territory, empirical experiment date or eligible healthcare destination set has been selected. No timetable intervention, pedestrian routing graph or empirical accessibility result has been produced.
+At this stage, no pilot territory, empirical experiment date or eligible healthcare destination set had yet been selected. No timetable intervention, pedestrian routing graph or empirical accessibility result had been produced. The territory selection decision is recorded in the following section.
 
 ## Pilot territory selection
 
@@ -647,6 +670,10 @@ These exclusions limit the interpretation of the results. A destination that is 
 ### Conditions before empirical experimentation
 
 Territory selection does not establish empirical data validity.
+
+Choosing the most suitable place in which to undertake an
+investigation is not equivalent to establishing that the
+investigation has already succeeded.
 
 Before an empirical experiment is accepted, the following conditions must be addressed:
 
