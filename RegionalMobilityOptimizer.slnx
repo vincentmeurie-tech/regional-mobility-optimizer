@@ -2,6 +2,7 @@
   <Folder Name="/src/">
     <Project Path="src/RegionalMobilityOptimizer.Cli/RegionalMobilityOptimizer.Cli.csproj" />
     <Project Path="src/RegionalMobilityOptimizer.Domain/RegionalMobilityOptimizer.Domain.csproj" />
+    <Project Path="src/RegionalMobilityOptimizer.Infrastructure/RegionalMobilityOptimizer.Infrastructure.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/RegionalMobilityOptimizer.UnitTests/RegionalMobilityOptimizer.UnitTests.csproj" />

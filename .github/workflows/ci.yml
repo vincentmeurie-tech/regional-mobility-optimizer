@@ -47,7 +47,7 @@ jobs:
         run: dotnet build RegionalMobilityOptimizer.slnx -c Release --no-restore
 
       - name: Run unit tests
-        run: dotnet test --solution RegionalMobilityOptimizer.slnx -c Release --no-build --minimum-expected-tests 66
+        run: dotnet test --solution RegionalMobilityOptimizer.slnx -c Release --no-build --minimum-expected-tests 190
 
       - name: Run CLI functional tests
         shell: pwsh
