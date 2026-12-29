@@ -2,7 +2,7 @@
 
 ## Status
 
-Proposed.
+Accepted.
 
 Date: 2026-12-29.
 
@@ -129,9 +129,13 @@ The four real-data GTFS cases were reproduced with zero detected
 divergences. The eight result files and four validation summaries
 agree semantically with the native Windows reference.
 
-The dedicated containerized CI job and reusable regression script
-have been prepared, and the script has succeeded locally. Remote
-CI execution remains the outstanding acceptance condition.
+The dedicated containerized CI job and both native CI jobs
+succeeded on GitHub Actions for the initial containerization commit,
+`43a13fedda56b54cfd24fd6d1b07ed05f9e3005c`.
+
+The documented acceptance conditions have therefore been met for
+the tested scope. Acceptance does not remove the need to repeat
+validation when relevant software, dependencies or source data change.
 
 ## Reconsideration conditions
 
