@@ -86,6 +86,22 @@ of their serialization, that must agree.
 
 The initial cross-validation was completed on 29 December 2026.
 
+All four cases were subsequently reproduced on the same day
+using the portable validation tools prepared for the repository.
+
+The reproduced C# outputs and Python reference outputs retain
+their respective SHA-256 hashes from the initial validation.
+This establishes byte-level repeatability for those eight
+timetable exports under the investigated execution conditions.
+
+The consolidation also passed 190 C# tests, 13 Python
+regression tests and seven CLI functional tests.
+
+Repeatability does not make an interpretation correct by
+definition. It does, however, allow that interpretation to be
+examined without first having to reconstruct the circumstances
+under which it was obtained.
+
 | Feed | Service date | Active service IDs | Trips | Occurrences | Divergences |
 | --- | --- | ---: | ---: | ---: | ---: |
 | matsumoto-station | 2026-12-28 | 3 | 357 | 9,314 | 0 |
@@ -126,6 +142,15 @@ Original validation manifest SHA-256:
 Scheduled trip reader SHA-256 at the time of validation:
 
 `6D6211874A13ED94FC99F48ACC6B130F875628A38D5431B020E1A262DBE8A8C9`
+
+The subsequent consolidation manifest has SHA-256:
+
+`7FAFFD64ACD7258E0EC3333EC6BCE54C531F1B779B7681A4AC507953BDAF5C82`
+
+These hashes identify the historical validation evidence and
+implementation examined during Phase 3.1.B. They are provenance
+records, not assertions about the identity of every future
+revision of this repository.
 
 ## Reproducing the investigation
 

@@ -14,8 +14,7 @@ These sources may differ in reference periods,
 identifier namespaces, coverage, encoding,
 licensing and interpretation of missing information.
 
-A syntactically valid record is not necessarily a
-scientifically suitable observation.
+A syntactically valid record is not necessarily a scientifically suitable observation. A population count can be a perfectly valid integer and still refer to the wrong year, the wrong geographical unit or the wrong population.
 
 Empirical conclusions must remain traceable to
 the inputs and transformations that produced them.
@@ -62,9 +61,7 @@ reduce initial validation effort but would make
 source errors and analytical failures difficult
 to distinguish.
 
-Retaining only final indicators would reduce
-storage requirements but would weaken independent
-verification and result traceability.
+Retaining only final indicators would reduce storage requirements but would weaken independent verification and result traceability. The inconvenience of retaining evidence is generally preferable to the greater inconvenience of being unable to explain a published result.
 
 ## Consequences
 
@@ -84,8 +81,7 @@ The final persistence representation shall balance
 reconstruction requirements and measured resource
 costs.
 
-Integrity hashes establish content identity, not
-institutional source correctness.
+Integrity hashes establish content identity, not institutional source correctness. A SHA-256 hash can tell us whether we have the same file. It cannot tell us whether the institution that produced it was right.
 
 ## Reconsideration conditions
 

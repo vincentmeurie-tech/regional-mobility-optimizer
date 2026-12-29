@@ -11,8 +11,7 @@ successfully used to restore, compile and execute the software.
 Patch-level SDK updates are permitted within the configured
 feature band. Prerelease SDK versions are excluded.
 
-The SDK and runtime versions are distinct. A runtime installation
-alone is insufficient to compile the project.
+The SDK and runtime serve different purposes. Installing the runtime provides the means to execute compiled software, not the means to compile it. Development therefore requires the SDK.
 
 ## Validated development environment
 
@@ -22,9 +21,7 @@ version 22H2, build 19045, using Windows PowerShell 5.1.
 The reference development machine has six physical CPU cores,
 twelve logical processors and approximately 16 GB of RAM.
 
-Successful execution on this machine establishes local compatibility
-for the tested revision. It does not establish current vendor
-support for the operating system.
+Successful execution on this machine establishes local compatibility for the tested revision. A successful build, however pleasing, does not extend the operating system vendor's support obligations.
 
 The initial continuous integration workflow was also executed
 successfully on Ubuntu 24.04 and Windows Server 2025 runners.
@@ -51,12 +48,10 @@ The build produces the compiled application and test assemblies.
 The test project uses xUnit.net v3 with Microsoft.Testing.Platform.
 
 ```shell
-dotnet test --solution RegionalMobilityOptimizer.slnx -c Release --no-build --minimum-expected-tests 7
+dotnet test --solution RegionalMobilityOptimizer.slnx -c Release --no-build --minimum-expected-tests 190
 ```
 
-The minimum expected test count protects the initial workflow
-against unexpected test discovery failures. This threshold must
-be reviewed as the test suite evolves.
+The minimum expected test count protects the workflow against unexpected test discovery failures. The Phase 3.1.B local consolidation executed 190 C# tests, all successfully. The threshold must be reviewed as the test suite evolves. Running fewer tests because some have ceased to be discovered is not an improvement in software quality.
 
 ## Execute functional tests
 
@@ -80,7 +75,7 @@ dotnet run --project src/RegionalMobilityOptimizer.Cli -c Release --no-build -- 
 The command-line interface currently exposes only its initial
 help and argument validation behaviour.
 
-The scientific analysis engine has not yet been implemented.
+The transport-domain and GTFS ingestion components have progressed beyond the application bootstrap. The CLI has not yet been extended to expose the scientific analysis workflow, and the complete analytical engine has not been implemented.
 
 ## Reproducibility
 

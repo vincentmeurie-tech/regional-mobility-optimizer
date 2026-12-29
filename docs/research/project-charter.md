@@ -2,15 +2,32 @@
 
 ## Research motivation
 
+Public infrastructure is frequently described through inventories:
+the number of facilities, the length of a network, or the number
+of services scheduled to operate.
+
+Such inventories have their uses. They are considerably less
+informative when the question is whether a particular resident can
+make practical use of the infrastructure in question.
+
 Regional Mobility Optimizer is an independent research and software
 engineering project concerned with access to essential services in
 Japanese communities facing population ageing, demographic decline
 and constraints on local transport resources.
 
-The project investigates how the spatial distribution of residents,
-essential services and scheduled public transport affects accessibility.
-Its purpose is to compare possible interventions rather than to
-produce individual travel recommendations.
+The investigation follows questions raised during the development
+of Japan HeatShield, where the relationships between demographic
+conditions, territorial characteristics and public health prompted
+a broader interest in the accessibility of essential infrastructure.
+
+The projects share a research orientation within Data for Japan,
+but neither project assumes the scientific validity of the other's
+results.
+
+Regional Mobility Optimizer investigates how the spatial distribution
+of residents, essential services and scheduled public transport
+affects accessibility. Its purpose is to compare possible
+interventions rather than produce individual travel recommendations.
 
 ## Research question
 
@@ -18,47 +35,64 @@ How can Japan maintain equitable access to essential services in
 aging and shrinking rural communities while facing limited public
 transport resources?
 
-This question establishes the research direction. The proof of concept
-will address a narrower and explicitly measurable problem.
+This question establishes the research direction. The initial proof
+of concept must address a narrower and explicitly measurable problem.
+
+One does not solve a national transport problem merely by giving
+a software repository a sufficiently ambitious name.
 
 ## Proposed proof of concept
 
-The initial study will examine a geographically limited Japanese
-territory using documented and legally reusable data.
+The initial experiment concerns a geographically limited Japanese
+territory using documented data whose reuse conditions must be
+established.
 
-The preferred initial service category is healthcare. The proposed
-transport model combines walking and scheduled public transport,
+Following the Phase 2 source investigation, Matsumoto, Nagano
+Prefecture, has been selected as the development and experimental
+territory. The selection reflects source availability and analytical
+feasibility, not an empirical finding that Matsumoto is the most
+poorly served territory in Japan.
+
+Healthcare remains the preferred initial service category. The
+proposed transport model combines walking and scheduled bus services,
 subject to the availability and quality of the relevant data.
 
-The study will compare baseline accessibility with a limited set of
-hypothetical transport interventions. Candidate interventions will
-primarily concern the allocation or scheduling of existing services.
+The study will compare baseline accessibility with a limited set
+of hypothetical transport interventions, primarily involving the
+allocation or scheduling of existing services.
 
-The pilot territory, spatial resolution, facility definition,
-departure windows and intervention constraints remain subject to
+The pilot territory has been selected. The spatial resolution,
+facility eligibility criteria, departure windows, walking
+assumptions and intervention constraints remain subject to
 scientific review and data investigation.
 
 ## Efficiency and equity
 
-Two initial optimization objectives will be investigated: minimizing
-population-weighted access times and minimizing the access time of
-the most disadvantaged spatial unit.
+Two initial optimisation objectives will be investigated.
+
+The first concerns the minimisation of population-weighted access
+times. The second concerns the minimisation of the access time
+of the most disadvantaged spatial unit.
 
 These objectives represent different interpretations of accessibility.
-An improvement in aggregate travel time does not necessarily imply
-an improvement for residents of poorly served areas.
+Reducing the average travel time may constitute an improvement in
+aggregate efficiency without improving conditions for those who
+were already the least favourably served.
+
+The average is an entirely legitimate mathematical construction.
+It is not, however, a resident of the municipality.
 
 The treatment of inaccessible locations, demographic differences
-and operational constraints must be formalized before the results
+and operational constraints must be formalised before the results
 can be interpreted.
 
 ## Scientific boundaries
 
-The model will distinguish observed data from assumptions and
-hypothetical scenarios.
+The model must distinguish observed source data from assumptions
+and hypothetical scenarios.
 
 Scheduled accessibility must not be interpreted as observed travel
-behaviour, actual service reliability or realized healthcare access.
+behaviour, actual service reliability or realised healthcare access.
 
 Healthcare facility availability does not establish that a resident
 can obtain an appointment or receive appropriate treatment.
@@ -71,12 +105,15 @@ decision system for public authorities.
 
 ## Data requirements
 
-The project will investigate Japanese institutional and open data.
+The project investigates Japanese institutional and open data.
 Source availability, licensing, coverage, temporal compatibility
 and methodological limitations must be assessed before adoption.
 
-Data acquisition and processing must be reproducible. Source versions,
-transformations and validation results must be documented.
+A dataset does not become suitable for a scientific purpose simply
+because it is available for download.
+
+Data acquisition and processing must remain reproducible. Source
+versions, transformations and validation results must be documented.
 
 No empirical conclusion may be reported before the corresponding
 data and analytical procedure have been verified.
@@ -84,6 +121,7 @@ data and analytical procedure have been verified.
 ## Engineering requirements
 
 The principal analytical engine will be implemented in C# using .NET.
+
 Python may support exploratory investigations and independent
 validation but will not replace the primary implementation.
 
@@ -93,6 +131,11 @@ requirements.
 
 The implementation must be modular, testable and proportionate
 to the scope of the proof of concept.
+
+The architecture is intended to make scientific assumptions,
+input limitations and computational decisions identifiable.
+Software abstraction should not become an additional source of
+uncertainty in an investigation that already has quite enough.
 
 ## Acceptance criteria
 
@@ -114,7 +157,7 @@ scientific validity or operational suitability.
 ## Project governance
 
 Regional Mobility Optimizer is developed independently from
-Japan HeatShield within the proposed Data for Japan programme.
+Japan HeatShield within the Data for Japan programme.
 
 Any reuse of existing code, data or analytical results must be
 explicitly documented.
@@ -126,3 +169,7 @@ assumed or established.
 
 Public communication will follow verified research and engineering
 results rather than precede them.
+
+The objective is to communicate the work that has been accomplished,
+not to create a sufficiently convincing impression that the work
+must have been accomplished.

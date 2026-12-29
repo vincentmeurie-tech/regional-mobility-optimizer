@@ -10,8 +10,7 @@ The software must translate the analytical definitions in the
 [mathematical framework](research/mathematical-framework.md)
 into observable and independently verifiable behaviours.
 
-This document defines the initial software requirements
-before selecting the implementation architecture.
+This document records the initial software requirements established before the implementation architecture was selected. Its purpose remains to state what the application must accomplish, independently of the particular means used to accomplish it.
 
 The requirements describe what the software must accomplish.
 They do not prescribe particular class structures, graph
@@ -28,12 +27,9 @@ The software will evaluate a reference network, calculate
 accessibility indicators, construct restricted timetable
 interventions and compare their analytical outcomes.
 
-Requirements involving specific source datasets remain
-conditional on the forthcoming source investigation.
+Requirements involving specific source datasets remain conditional on the evidence established through source investigation. The availability of a downloadable archive does not establish that all the information required by an experiment is present inside it.
 
-This document defines intended functionality. It does not
-establish that these requirements have been implemented
-or validated.
+This document defines intended functionality, not a register of completed implementation work. Implementation and validation status must be established through the relevant development evidence. A requirement does not become a delivered feature merely by being written down.
 
 ## Functional requirements
 

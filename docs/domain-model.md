@@ -13,8 +13,7 @@ into explicit software concepts while preserving the
 behaviours specified by the
 [software requirements](requirements.md).
 
-The resulting model will form the basis of the Domain
-project described in the [software architecture](architecture.md).
+The resulting model provides the conceptual basis of the Domain project described in the [software architecture](architecture.md). Its transport concepts are being implemented incrementally rather than all at once.
 
 The conceptual type names in this document establish an
 initial design vocabulary. They do not imply that all
@@ -37,8 +36,7 @@ The implementation shall select C# classes, records and
 value types according to identity semantics, equality,
 validation requirements and ownership.
 
-The choice of a language construct does not by itself
-establish that a domain object is valid or immutable.
+The choice of a language construct does not by itself establish that a domain object is valid or immutable. Validity follows from enforced invariants, not from the reassuring name of a C# construct.
 
 ## Domain identifiers
 
@@ -74,8 +72,7 @@ refer to the same physical or analytical entity.
 Strongly typed identifiers can prevent accidental
 substitution of unrelated identifier categories.
 
-They do not establish that the referenced entity exists
-or that its source information is correct.
+Giving an identifier its own C# type does not establish that the object it names exists or that the associated source information is correct.
 
 Cross-record identity and referential integrity therefore
 require separate validation.
@@ -96,8 +93,7 @@ requirements of their reference system.
 Spatial entities must not be assumed to share the same
 coordinate reference system before normalisation.
 
-Geographical coordinates alone do not establish pedestrian
-connectivity or the existence of an admissible route.
+Geographical coordinates alone do not establish pedestrian connectivity or the existence of an admissible route. Two locations may be close on a map and separated by a railway, a river or an entirely inconvenient lack of a crossing.
 
 Missing spatial information must remain distinguishable
 from valid coordinates, including legitimate zero values.

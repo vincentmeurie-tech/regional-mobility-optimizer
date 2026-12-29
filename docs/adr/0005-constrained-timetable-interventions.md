@@ -14,9 +14,7 @@ Unrestricted route and timetable redesign would
 require considerably more operational information
 and a substantially larger optimisation space.
 
-Reliable vehicle assignment, driver duty and
-repositioning information has not yet been
-established for a pilot territory.
+At the time of this decision, reliable vehicle assignment, driver duty and repositioning information had not yet been established for a pilot territory. A published departure time describes a service opportunity, not all the resources required to produce it.
 
 The initial investigation must retain a tractable
 and interpretable intervention family.
@@ -82,13 +80,9 @@ preserving scheduled trip-duration totals.
 The candidate space remains potentially large
 and must be bounded and measured.
 
-The restricted intervention family cannot establish
-the best achievable accessibility across all
-possible transport network redesigns.
+The restricted intervention family cannot establish the best achievable accessibility across all possible transport network redesigns. An optimum within a deliberately restricted experiment must not be mistaken for an optimum over the territory's entire transport system.
 
-Conservation of scheduled trip duration does not
-establish financial neutrality, unchanged fleet
-requirements or driver-duty feasibility.
+Conservation of scheduled trip duration does not establish financial neutrality, unchanged fleet requirements or driver-duty feasibility. A timetable is not a fleet-management plan, however neatly its journeys add up.
 
 Search completeness and unresolved candidate
 evaluations must remain explicit.

@@ -6,17 +6,13 @@ Accepted.
 
 ## Context
 
-A scenario may improve a conditional average travel
-duration while causing previously served origins
-to become inaccessible.
+A scenario may improve a conditional average travel duration while causing previously served origins to become inaccessible. A shorter average journey for those who remain served is little consolation to those who have lost their service.
 
 A population-weighted mean may also improve while
 the most disadvantaged residential location
 experiences a deterioration.
 
-Comparisons become misleading when scenario-specific
-missing information silently changes the evaluated
-population or temporal denominator.
+Comparisons become misleading when scenario-specific missing information silently changes the evaluated population or temporal denominator. An indicator can improve merely because the observations that made it look unfavourable have disappeared from the calculation.
 
 The research question requires explicit examination
 of accessibility, efficiency and territorial equity.
@@ -82,8 +78,7 @@ important to the interpretation of results.
 A Pareto classification is relative to the adopted
 objectives, constraints and explored candidate space.
 
-It does not establish a social preference or
-operationally desirable intervention.
+It does not establish a social preference or operationally desirable intervention. Pareto dominance identifies a mathematical relationship between alternatives under specified assumptions; it does not relieve a public authority of the responsibility to choose between them.
 
 ## Reconsideration conditions
 

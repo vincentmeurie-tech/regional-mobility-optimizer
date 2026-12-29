@@ -7,8 +7,7 @@ framework and software design provide a coherent basis
 for investigating Japanese institutional transport,
 population and healthcare data.
 
-It assesses the documented design rather than a completed
-analytical implementation.
+This is a historical review of the Phase 1 design, before the subsequent source investigation and implementation work. Its subject is the documented design rather than a completed analytical implementation.
 
 The review does not constitute external scientific peer
 review, empirical model validation or operational approval.
@@ -72,9 +71,7 @@ planning in Japan.
 Existing research already addresses several of the
 scientific problems investigated by the project.
 
-The project consequently makes no claim to have
-introduced these research subjects or optimisation
-criteria.
+The project consequently makes no claim to have introduced these research subjects or optimisation criteria. Rediscovering an established question in a different programming language would be a rather modest scientific contribution.
 
 Its intended contribution concerns independent,
 reproducible implementation and empirical investigation
@@ -479,10 +476,7 @@ Its principal definitions and responsibility
 boundaries are internally consistent at the
 documented design level.
 
-The remaining uncertainties concern material
-scientific, source and implementation questions
-that cannot be resolved by additional abstract
-design alone.
+The remaining uncertainties concern material scientific, source and implementation questions that cannot be resolved by additional abstract design alone. At some point, the territory and its available data have to be allowed to contradict the design.
 
 Progression to source investigation is therefore
 appropriate.

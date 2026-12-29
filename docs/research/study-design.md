@@ -16,8 +16,15 @@ empirical evidence.
 
 ## Study area selection
 
-The pilot territory will be selected through a documented
-comparison of candidate areas.
+The pilot territory was selected through a documented comparison
+of candidate areas during Phase 2.
+
+Matsumoto, Nagano Prefecture, is the selected development and
+experimental territory. The rationale is documented in the
+[source investigation](source-investigation.md).
+
+The selection criteria remain applicable to the interpretation
+of that decision and to subsequent transferability experiments.
 
 The selection must consider the relevance of the demographic
 context, the availability of legally reusable scheduled
@@ -26,6 +33,11 @@ and the feasibility of constructing a routing network.
 
 A territory must not be selected solely because its results
 are expected to demonstrate substantial accessibility gains.
+
+Selecting the place where an intervention is expected to look
+most successful and subsequently presenting that success as
+evidence of the intervention's general usefulness would be
+a rather circular form of investigation.
 
 Candidate territories that cannot be studied reliably must
 be excluded with an explanation.
@@ -66,6 +78,10 @@ available geographical and demographic information.
 
 A geographical centroid does not establish the distribution
 of residents within a mesh.
+
+A representative point has considerable computational
+advantages. It has not, however, persuaded the inhabitants
+of the corresponding area to reside at that particular point.
 
 Depopulated areas, missing population values and populated
 areas with missing coordinates must remain distinguishable.
@@ -125,12 +141,16 @@ that can be represented reliably within the study scope.
 Walking and scheduled bus services are the preferred initial
 analytical modes.
 
-Scheduled rail may be included as an unchanged background
-network where its omission would materially distort the
-accessibility assessment.
+The original design allows scheduled rail to be considered
+as an unchanged background network where its omission would
+materially distort the accessibility assessment.
 
-The inclusion of additional modes must be justified by the
-pilot territory and data coverage.
+The selected initial Matsumoto scope excludes rail journeys.
+Any subsequent inclusion of rail or other additional modes
+must be justified by the pilot territory and data coverage.
+
+The current restriction must remain visible when interpreting
+accessibility results derived from the bus and walking model.
 
 The baseline represents planned transport services, not
 observed operational performance.
@@ -150,7 +170,13 @@ scenario evaluations:
 The controlled comparison is intended to isolate the effect
 of transport configuration changes within the analytical model.
 
-It does not establish causal effects on observed behaviour.
+Changing the timetable, the destination inventory and the
+walking assumptions together might produce an interesting
+difference. It would be considerably more difficult to
+determine which of those changes produced it.
+
+The controlled comparison does not establish causal effects
+on observed behaviour.
 
 ## Preferred intervention family
 
@@ -207,6 +233,12 @@ unchanged.
 This establishes equality for a restricted scheduling proxy,
 not equality of economic costs or resource requirements.
 
+The number of scheduled vehicle-hours may remain unchanged
+while the proposed arrangement becomes more difficult to
+operate. A timetable can be shifted in an arithmetic operation;
+the corresponding vehicles and drivers still have to be
+available in the appropriate places at the appropriate times.
+
 Vehicle repositioning, waiting time, driver duties and
 vehicle availability may affect the operational consequences
 of timetable changes.
@@ -225,6 +257,10 @@ configuration.
 The optimisation procedure must not require an intervention
 when no candidate intervention improves the selected objective
 under the applicable constraints.
+
+There is no scientific obligation to recommend a timetable
+change merely because the software has been developed to
+investigate timetable changes.
 
 Potential degradation of accessibility must be reported
 separately from aggregate improvements.

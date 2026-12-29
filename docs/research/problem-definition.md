@@ -2,9 +2,9 @@
 
 ## Research question
 
-The general research question is concerned with maintaining
-equitable access to essential services in ageing and shrinking
-Japanese rural communities under transport resource constraints.
+The general research question concerns maintaining equitable access
+to essential services in ageing and shrinking Japanese rural
+communities under transport resource constraints.
 
 The initial proof of concept addresses a more restricted question:
 
@@ -16,42 +16,53 @@ population-weighted accessibility and territorial equity?
 The study does not seek to estimate the full economic or social
 consequences of a transport policy.
 
+Its purpose is to isolate a measurable part of that considerably
+larger problem.
+
 ## Analytical purpose
 
 The system will evaluate the accessibility provided by a reference
 transport configuration and compare it with a restricted set of
 hypothetical interventions.
 
-The principal outcome will concern the time required to reach
-eligible destinations under explicitly defined spatial, temporal
-and transport assumptions.
+The principal outcome concerns the time required to reach eligible
+destinations under explicitly defined spatial, temporal and
+transport assumptions.
 
 Population coverage and the distribution of access times will be
 examined alongside aggregate accessibility indicators.
+
+A transport intervention may look entirely satisfactory when viewed
+through an average and rather less satisfactory when viewed from
+the end of an isolated road. Both perspectives belong to the
+analytical problem.
 
 The analytical objectives are informed by the initial
 [literature review](literature-review.md).
 
 ## Study territory and network extent
 
-The preferred initial study area is a municipality or a limited
-functional transport area in rural Japan.
+Following the Phase 2 source investigation, the municipality of
+Matsumoto has been selected as the initial development and
+experimental territory.
 
-The territory will be selected through a documented comparison
-of demographic characteristics, transport data availability,
-destination information and analytical feasibility.
+The selection considered demographic characteristics, transport
+data availability, destination information and analytical
+feasibility. It does not establish an empirical accessibility
+ranking between candidate territories.
 
 The administrative study boundary will not necessarily define
 the boundary of the routing network.
 
-Residents may reach relevant healthcare facilities outside their
-municipality, and routes may cross administrative boundaries.
+A resident may reach a relevant healthcare facility outside their
+municipality, and a bus does not ordinarily turn around merely
+because it has encountered an administrative boundary.
 
 Excluding such connections without justification could create
 artificial accessibility deficits near the study boundary.
 
-The final network extent will therefore be established after
-the source investigation.
+The final routing network extent remains subject to source coverage,
+network construction and validation.
 
 ## Residential origins and population
 
@@ -62,7 +73,8 @@ Each populated unit will be associated with one or more
 representative routing origins.
 
 A representative geographical point does not establish the
-actual residential location of every inhabitant.
+actual residential location of every inhabitant. It is an
+analytical approximation, not an address.
 
 The spatial resolution, population reference date and method
 used to associate population with network origins remain subject
@@ -80,6 +92,9 @@ separately where reliable demographic data permit.
 
 Age will not be treated as a direct observation of disability,
 car availability, healthcare demand or individual transport need.
+
+Turning 65 is a demographic event. It does not instantaneously
+transform every resident into an identical transport user.
 
 ## Essential-service destinations
 
@@ -101,10 +116,15 @@ the accessibility available to residents.
 Geographical access to a facility does not establish that the
 required treatment is available, appropriate or obtainable.
 
+The distance between a resident and a hospital is a geographical
+quantity. Whether that hospital can provide the required treatment
+is a different question altogether.
+
 ## Transport modes
 
 The initial analytical network will represent walking and
-scheduled public transport.
+scheduled public transport, restricted to scheduled bus services
+for the initial Matsumoto investigation.
 
 Walking-only journeys will be admissible where an eligible
 destination can be reached without boarding a vehicle.
@@ -113,11 +133,15 @@ Walking speed, distance limits, transfers and other routing
 constraints must be stated explicitly.
 
 Private vehicles, demand-responsive transport, specialised
-patient transport and emergency medical transport are outside
-the preferred initial scope.
+patient transport, railway journeys, taxi services and emergency
+medical transport are outside the initial model scope.
 
 These exclusions restrict the interpretation of the results
 to the transport modes actually represented by the model.
+
+A journey absent from our model is not necessarily absent from
+the transport system. Our inability to represent a service does
+not cause that service to disappear.
 
 ## Temporal reference
 
@@ -134,9 +158,13 @@ passenger departure behaviour.
 The baseline and intervention scenarios must be evaluated using
 the same temporal reference.
 
-The final sampling resolution, service date, waiting assumptions
-and journey horizon will be established during mathematical
+The final sampling resolution, experimental service date, waiting
+assumptions and journey horizon remain subject to mathematical
 formalisation and source investigation.
+
+The dates used to validate the GTFS ingestion implementation do
+not, by themselves, determine the dates of the accessibility
+experiment.
 
 ## Candidate primary accessibility measure
 
@@ -147,17 +175,21 @@ The proposed primary accessibility quantity is the shortest
 admissible elapsed time between the origin and an eligible
 destination.
 
-Destination selection will be based on the calculated access
-time rather than geographical distance alone.
+Destination selection will be based on calculated access time
+rather than geographical distance alone.
 
 The measure will include the relevant walking, waiting,
 in-vehicle and transfer components represented by the network.
 
 The primary measure describes scheduled outward accessibility.
 
-Its mathematical definition and admissibility conditions will
-be established in the mathematical framework before
-implementation.
+Its mathematical definition and admissibility conditions are
+governed by the
+[mathematical framework](mathematical-framework.md).
+
+The relevant question is not simply which facility is closest
+on a map, but which eligible facility can be reached in the
+least admissible elapsed time.
 
 ## Return journey feasibility
 
@@ -180,6 +212,12 @@ reliable and compatible information is available.
 The diagnostic will not establish whether a medical appointment
 can actually be obtained.
 
+A transport system may allow a resident to reach a hospital
+in the morning and leave that resident with no reasonable means
+of getting home after the intended activity. Reporting only the
+outward travel time would present a rather incomplete account
+of the service provided.
+
 ## Accessibility outcome states
 
 The analytical model must distinguish the following situations:
@@ -198,11 +236,15 @@ automatically be interpreted as impossible in reality.
 In particular, missing transport data must not be interpreted
 as evidence that a transport service does not exist.
 
+There is an important difference between establishing that
+something does not exist and establishing that we do not know
+whether it exists.
+
 The population associated with each outcome must remain
 identifiable when indicators are aggregated.
 
-The mathematical treatment of these outcomes will be established
-before the optimisation objectives are implemented.
+The mathematical treatment of these outcomes must be respected
+when implementing the optimisation objectives.
 
 ## Baseline and comparison
 
@@ -216,6 +258,10 @@ interpretation.
 Intervention scenarios will be compared with the same baseline
 while initially holding the population distribution, destination
 inventory, walking network and analytical parameters constant.
+
+If several components of the experiment are changed simultaneously,
+the resulting difference becomes considerably more difficult
+to attribute to the timetable intervention itself.
 
 Differences between scenario outputs describe estimated effects
 within the model. They do not establish causal changes in
@@ -233,11 +279,15 @@ Candidate constraints include service duration, vehicle
 availability, trip continuity and the preservation of required
 baseline services.
 
-The final constraint set and decision variables will be
-established in the subsequent design stages.
+The final constraint set and decision variables must be made
+explicit before experimental comparisons are accepted.
 
 A scenario will not be described as resource-neutral solely
 because its scheduled trip count remains unchanged.
+
+Two services may require different durations, different vehicles
+or different operating arrangements. Counting them is not the
+same as establishing the resources necessary to operate them.
 
 ## Resource constraints
 
@@ -256,6 +306,9 @@ The project will not claim compliance with an actual municipal
 budget unless sufficient financial information is available
 and has been validated.
 
+A hypothetical resource constraint does not become a municipal
+budget merely because both can be expressed numerically.
+
 ## Interpretation and boundaries
 
 The initial proof of concept will assess potential accessibility
@@ -272,24 +325,40 @@ aggregation of incompatible criteria.
 Recommendations must remain conditional on the assumptions,
 constraints and limitations of the analytical model.
 
-## Open scientific and engineering decisions
+Improving an accessibility indicator is not necessarily equivalent
+to improving the circumstances of every resident. That distinction
+is part of the problem we intend to investigate, rather than a
+minor qualification to be added once the calculations are complete.
 
-The following decisions must be resolved through subsequent
-formalisation or data investigation:
+## Scientific and engineering decisions
 
-- Pilot territory and routing network extent.
-- Population source, spatial resolution and representative origins.
+The pilot municipality has been selected. The source investigation,
+mathematical framework and study design establish the current
+basis of the analytical model.
+
+The remaining experimental and implementation decisions include:
+
+- Routing network extent.
+- Population source qualification, spatial resolution and
+  representative origins.
 - Healthcare facility eligibility rules.
-- Transport source coverage and reference service date.
+- Transport source coverage and experimental service date.
 - Walking assumptions and transfer admissibility.
 - Departure-time sampling and journey horizon.
-- Treatment of inaccessible and insufficiently documented origins.
+- Implementation of inaccessible and insufficiently documented
+  outcome states.
 - Return journey diagnostic and hypothetical activity duration.
-- Definition of efficiency and equity indicators.
+- Implementation and interpretation of efficiency and equity
+  indicators.
 - Intervention variables and operational constraints.
 - Resource proxy and its limitations.
 - Sensitivity analysis and independent validation procedures.
 
-These unresolved decisions are explicit limitations of the
-current problem definition and must not be fixed arbitrarily
+The normative definitions already adopted in the mathematical
+framework and architecture must not be silently redefined
 during software implementation.
+
+Remaining uncertainties must be resolved through explicit
+formalisation, data qualification or sensitivity analysis.
+
+An unresolved scientific question is not a programming default.
