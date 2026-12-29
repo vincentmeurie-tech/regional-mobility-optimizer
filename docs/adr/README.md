@@ -38,6 +38,7 @@ under which they were rejected materially change.
 | [ADR-0004](0004-comparable-multi-objective-evaluation.md) | Comparable multi-objective evaluation | Accepted |
 | [ADR-0005](0005-constrained-timetable-interventions.md) | Constrained timetable interventions | Accepted |
 | [ADR-0006](0006-source-provenance-and-validation.md) | Source provenance and validation | Accepted |
+| [ADR-0007](0007-containerized-execution-and-reproducibility.md) | Containerized execution and reproducibility | Proposed |
 
 ## Outstanding decisions
 

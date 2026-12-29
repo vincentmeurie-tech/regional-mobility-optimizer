@@ -52,3 +52,54 @@ jobs:
       - name: Run CLI functional tests
         shell: pwsh
         run: ./scripts/Test-Cli.ps1
+
+  containerized-regression:
+    name: Containerized regression (ubuntu-24.04)
+
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Display Docker toolchain
+        run: |
+          docker version
+          docker buildx version
+
+      - name: Build .NET validation image
+        run: |
+          docker buildx build \
+            --platform linux/amd64 \
+            --target dotnet-validation \
+            --tag rmo:phase3-dotnet-validation \
+            --progress plain \
+            --load \
+            .
+
+      - name: Build Python validation image
+        run: |
+          docker buildx build \
+            --platform linux/amd64 \
+            --target python-validation \
+            --tag rmo:phase3-python-validation \
+            --progress plain \
+            --load \
+            .
+
+      - name: Build runtime image
+        run: |
+          docker buildx build \
+            --platform linux/amd64 \
+            --target runtime \
+            --tag rmo:phase3-runtime \
+            --progress plain \
+            --load \
+            .
+
+      - name: Run containerized regression
+        shell: bash
+        run: bash scripts/Test-Containers.sh

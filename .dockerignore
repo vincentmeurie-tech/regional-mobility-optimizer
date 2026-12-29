@@ -1,0 +1,42 @@
+# Admit only files required to build and validate the software.
+# Project data, Git history and workstation configuration are not build inputs.
+
+**
+
+!global.json
+!RegionalMobilityOptimizer.slnx
+
+!src/**/*.cs
+!src/**/*.csproj
+
+!tests/**/*.cs
+!tests/**/*.csproj
+!tests/**/xunit.runner.json
+
+!scripts/Test-Cli.ps1
+!scripts/research/inspect_gtfs.py
+!scripts/research/test_inspect_gtfs.py
+!scripts/research/gtfs-ingestion/GtfsValidationProbe.csproj
+!scripts/research/gtfs-ingestion/Program.cs
+!scripts/research/gtfs-ingestion/validate_gtfs_ingestion.py
+
+# Never admit generated compilation artifacts or local credentials,
+# even when they appear beneath an otherwise permitted directory.
+
+**/bin
+**/bin/**
+**/obj
+**/obj/**
+**/TestResults
+**/TestResults/**
+**/.git
+**/.git/**
+**/.env
+**/.env.*
+**/*.user
+**/*.suo
+**/*.zip
+**/*.csv
+**/*.pem
+**/*.key
+**/*.pfx
