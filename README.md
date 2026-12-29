@@ -90,6 +90,38 @@ Native execution remains available. A separate
 describes the Docker images, regression tests and real-data
 validation procedure.
 
+## Quick start
+
+The principal development environment requires the .NET 10 SDK.
+The version used by the project is specified in `global.json`.
+
+From the repository root:
+
+```shell
+dotnet restore RegionalMobilityOptimizer.slnx
+dotnet build RegionalMobilityOptimizer.slnx -c Release --no-restore
+dotnet test --solution RegionalMobilityOptimizer.slnx -c Release --no-build --minimum-expected-tests 190
+```
+
+The application entry point can be examined with:
+
+```shell
+dotnet run --project src/RegionalMobilityOptimizer.Cli -c Release --no-build -- --help
+```
+
+The CLI currently provides its initial help and argument validation
+behaviour. It does not expose a complete accessibility analysis engine.
+
+The [development environment guide](docs/development-environment.md)
+describes the remaining native validation procedures.
+The [containerized execution guide](docs/containerized-execution.md)
+provides the equivalent Docker workflow.
+
+Reproducing the real-data GTFS investigation requires access to the
+source archives identified in the
+[GTFS ingestion validation report](docs/research/gtfs-ingestion-validation.md).
+The synthetic regression suite does not require these archives.
+
 ## Research and technical documentation
 
 - [Project charter](docs/research/project-charter.md)
@@ -118,3 +150,15 @@ or policy recommendation has yet been established.
 
 A model should first earn the right to produce a number.
 The number must then earn the right to support a conclusion.
+
+## License
+
+The project's original software and associated documentation are
+distributed under the [MIT License](LICENSE).
+
+Third-party datasets are not covered by the project's MIT license.
+Their use and redistribution remain subject to the terms established
+by their respective providers.
+
+Data provenance and applicable reuse conditions are discussed in the
+[data source investigation](docs/research/source-investigation.md).
