@@ -241,3 +241,41 @@ timetable.
 
 This investigation addresses that preliminary question. The more
 interesting one remains open.
+
+## Containerized reproduction
+
+On 29 December 2026, the four previously validated combinations
+of source archive and service date were reproduced using separate
+.NET and Python Linux AMD64 validation images.
+
+Both retained GTFS archives were mounted read-only and remained
+byte-identical to their original versions. The validation containers
+were executed without network access.
+
+The resulting 1,217 dated trip instances and 30,017 dated stop
+occurrences agree with the native Windows reference. No ingestion
+divergence was detected.
+
+| Output category | Semantic equality | Byte identity |
+| --- | ---: | ---: |
+| C# result files | 4/4 | 0/4 |
+| Python result files | 4/4 | 4/4 |
+| Validation summaries | 4/4 | 0/4 |
+
+All four C# result files become byte-identical after normalization of CRLF and LF line endings.
+
+The validation summaries incorporate hashes of the individual
+result files. Their byte representations therefore also depend on
+the serialization of those inputs.
+
+Summary equivalence was checked after excluding the two
+result-file hash fields. Each excluded hash was independently
+verified against its corresponding file.
+
+The experiment establishes reproducibility of the investigated
+ingestion behaviour across the two tested environments. It
+establishes neither universal GTFS compatibility nor an empirical
+result concerning healthcare accessibility.
+
+See the [containerized execution guide](../containerized-execution.md)
+for execution instructions.

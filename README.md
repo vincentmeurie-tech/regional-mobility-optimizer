@@ -75,6 +75,21 @@ number of people served, or the accessibility of healthcare.
 We have established how to interpret the investigated schedules.
 We have yet to establish what those schedules allow residents to do.
 
+The ingestion results have subsequently been reproduced in Linux
+containers using the same source archives and service dates. All
+eight C# and Python result files agree semantically with the native
+Windows reference, as do the four validation summaries.
+
+The comparison concerns scheduled services, not accessibility
+outcomes. Reproducing a calculation on another machine makes the
+calculation easier to examine; it does not make the underlying
+research question any less demanding.
+
+Native execution remains available. A separate
+[containerized execution guide](docs/containerized-execution.md)
+describes the Docker images, regression tests and real-data
+validation procedure.
+
 ## Research and technical documentation
 
 - [Project charter](docs/research/project-charter.md)
@@ -89,6 +104,9 @@ We have yet to establish what those schedules allow residents to do.
 - [Data contracts](docs/data-contracts.md)
 - [Validation strategy](docs/validation-strategy.md)
 - [Architecture decision records](docs/adr/README.md)
+- [Development environment](docs/development-environment.md)
+- [Development workflow](docs/development-workflow.md)
+- [Containerized execution](docs/containerized-execution.md)
 
 ## Scientific boundaries
 

@@ -77,6 +77,24 @@ help and argument validation behaviour.
 
 The transport-domain and GTFS ingestion components have progressed beyond the application bootstrap. The CLI has not yet been extended to expose the scientific analysis workflow, and the complete analytical engine has not been implemented.
 
+## Containerized execution
+
+Containerized execution provides an alternative to installing the
+development toolchain directly on the host.
+
+The container configuration was locally validated using Docker
+Engine and Buildx under Ubuntu 24.04 on Windows Subsystem for
+Linux 2. All project images were built for Linux AMD64.
+
+The Dockerfile separates the .NET build environment, the two
+validation environments and the final application runtime.
+The latter runs without the .NET SDK and under a non-root identity.
+
+The containerized regression suite and four retained GTFS validation
+cases have been reproduced successfully. The corresponding execution
+commands and validation boundaries are documented in the
+[containerized execution guide](containerized-execution.md).
+
 ## Reproducibility
 
 The Git revision, SDK configuration, dependency declarations

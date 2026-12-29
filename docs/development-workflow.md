@@ -56,6 +56,23 @@ commit-pinned external actions.
 Changes affecting portability or reproducibility must be tested
 on the relevant execution environments.
 
+A separate Ubuntu containerized regression job builds the .NET
+validation, Python validation and runtime images. It executes
+`scripts/Test-Containers.sh`, which is also available for local
+verification.
+
+The script checks the regression suites, the published CLI contract,
+the runtime identity, the absence of the .NET SDK from the runtime
+image and the inclusion and exclusion of synthetic build-context files.
+
+Image construction requires access to the relevant registries and
+package repositories. The regression containers themselves run
+without network access.
+
+The automated checks do not require the retained institutional
+datasets. Reproducing real-data results remains a separate validation
+procedure using explicitly identified source archives.
+
 ## Dependency management
 
 A dependency should be introduced only when its technical contribution justifies its maintenance and compatibility costs. Installing a package is generally the inexpensive part of owning it.
